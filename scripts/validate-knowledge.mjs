@@ -24,6 +24,8 @@ const FACT = /^(settings|printer|project|studio|mesh|gcode|blender|plate|filamen
 const SRC = /^(guide|playbook):\d+-\d+$/;
 const VIDEO_SRC = /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}&t=\d+s$/;
 const PROFILE_SRC = /^https:\/\/makerworld\.com\/en\/models\/[1-9]\d*#profileId-[1-9]\d*$/;
+const STUDIO_SRC = /^https:\/\/github\.com\/bambulab\/BambuStudio\/(?:releases\/tag\/v\d+(?:\.\d+){3}|blob\/v\d+(?:\.\d+){3}\/src\/(?:[A-Za-z0-9_-]+\/)+[A-Za-z0-9_-]+\.cpp#L[1-9]\d*(?:-L[1-9]\d*)?)$/;
+const MANUAL_SRC = /^https:\/\/csm\.bblcdn\.com\/hub\/[a-f0-9]{32}\.pdf#page=[1-9]\d*$/;
 export const KB_FILES = ["rules.json", "facts.json", "bambu.topics.json", "blender.topics.json", "synonyms.json"];
 export const TUNING_FILES = ["tuning.json", "no_action.json", "tuning-facts.json"];
 /** Keys of manifest.files: the knowledge files, then the tuning files under tuning/. */
@@ -86,9 +88,13 @@ export function validateKnowledge(dir = path.join(ROOT, "knowledge"), evalFile =
     if (c.op === "in" && !Array.isArray(c.value)) err(where, "op in needs an array value");
   }
 
-  function checkSrc(item, where, allowFieldSource = false) {
-    if (!strArr(item.src) || !item.src.length || !item.src.every((s) => SRC.test(s) || (allowFieldSource && (VIDEO_SRC.test(s) || PROFILE_SRC.test(s))))) {
-      err(where, "src needs a guide or playbook line range" + (allowFieldSource ? ", a timestamped YouTube source or a specific MakerWorld print profile" : ""));
+  function checkSrc(item, where, topic = false) {
+    const sources = strArr(item.src) ? item.src : [];
+    const field = topic && item.confidence === "relato";
+    const manufacturer = (s) => topic && item.domain === "bambu" && (STUDIO_SRC.test(s) || MANUAL_SRC.test(s));
+    const allowVideo = field || (item.confidence === "oficial" && sources.some(manufacturer));
+    if (!sources.length || !sources.every(s => SRC.test(s) || manufacturer(s) || (allowVideo && VIDEO_SRC.test(s)) || (field && PROFILE_SRC.test(s)))) {
+      err(where, topic ? "invalid topic source or missing manufacturer reference for an official video citation" : "src needs a guide or playbook line range");
     }
   }
 
@@ -103,7 +109,7 @@ export function validateKnowledge(dir = path.join(ROOT, "knowledge"), evalFile =
     if (!CONF.includes(t.confidence)) err(where, `bad confidence ${t.confidence}`);
     if (!isStr(t.body)) err(where, "body missing");
     else if (words(t.body) < 15 || words(t.body) > 450) err(where, `body has ${words(t.body)} words (15-450)`);
-    checkSrc(t, where, t.confidence === "relato");
+    checkSrc(t, where, true);
   }
 
   function checkRule(r, where) {
