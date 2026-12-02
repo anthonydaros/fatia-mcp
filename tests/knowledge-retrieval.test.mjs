@@ -142,6 +142,15 @@ test("a printer named in the query is never 'another printer': its topics keep t
 
 const deps = { defaultModel: "x2d", studioVersion: async () => null };
 
+test("consult_knowledge reports conformal sparse infill starting with Studio 2.8.4.57", async () => {
+  const id = "bambu.infill.conformal";
+  for (const [version, status] of [["2.8.3.66", "nao_aplica"], ["2.8.4.57", "aplica"]]) {
+    const response = await consultKnowledge({ id }, { ...deps, studioVersion: async () => version });
+    assert.equal(response.results[0].version_status, status, version);
+  }
+});
+
+
 test("consult_knowledge answers with a numeric relevance and flags a weak answer", async () => {
   const strong = await consultKnowledge({ query: "z hop" }, deps);
   assert.equal(typeof strong.relevance, "number");

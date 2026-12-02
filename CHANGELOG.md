@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.49] – 2026-12-02
+
+- Add searchable Studio guidance on sub-top patterns, initial-layer infill width, tree support tip diameter, conformal sparse infill, and visible top and bottom surface density. Reference the tagged Studio release and source alongside the video demonstrations.
+- Extend variable-layer-height guidance with Adaptive and Smooth controls and a Preview comparison for shallow curves.
+
 ## [1.1.48] – 2026-12-02
 
 - Add filament calibration guidance for remapping temperature changes to tower markings after Z scaling, comparing unsupported bridges and overhangs with one nozzle, and recording physical results before adopting a preset.

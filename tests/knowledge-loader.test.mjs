@@ -32,6 +32,25 @@ function copyKb(t, edits = {}) {
 
 const editRules = (mutate) => (text) => JSON.stringify((() => { const rules = JSON.parse(text); mutate(rules); return rules; })(), null, 2);
 
+test("an official topic can cite a video alongside a versioned manufacturer source", (t) => {
+  const dir = copyKb(t);
+  const file = path.join(dir, "bambu.topics.json");
+  const topics = JSON.parse(fs.readFileSync(file, "utf8"));
+  const topic = topics.find(t => t.id === "bambu.quality.sub-top-pattern");
+  const official = topic.src.find(s => s.includes("/releases/tag/"));
+  const video = topic.src.find(s => s.includes("youtube.com"));
+  for (const [sources, valid] of [
+    [[official, video], true],
+    [[video], false],
+    [[official.replace("/bambulab/", "/example/"), video], false],
+  ]) {
+    topic.src = sources;
+    fs.writeFileSync(file, JSON.stringify(topics));
+    const { errors } = validateKnowledge(dir, undefined, { checkManifest: false });
+    assert.equal(errors.length === 0, valid, JSON.stringify(sources));
+  }
+});
+
 test("the shipped base loads, indexes and matches its manifest", () => {
   const kb = loadKbFrom(KB);
   const manifest = JSON.parse(fs.readFileSync(path.join(KB, "manifest.json"), "utf8"));

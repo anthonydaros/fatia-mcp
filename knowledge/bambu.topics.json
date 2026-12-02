@@ -1,5 +1,146 @@
 [
   {
+    "id": "bambu.quality.sub-top-pattern",
+    "domain": "bambu",
+    "title": "Marcas que aparecem no topo vindas da camada sólida de apoio",
+    "tags": [
+      "sub_top_surface_pattern",
+      "sub-top",
+      "monotônico",
+      "marcas no topo"
+    ],
+    "symptoms": [
+      "o desenho da camada de baixo aparece no topo liso",
+      "qual padrão usar na camada sob o topo",
+      "sub-top pattern shows through"
+    ],
+    "printers": [],
+    "applies_to": {
+      "bambu_studio": ">=2.8.3.66"
+    },
+    "confidence": "oficial",
+    "body": "A camada sólida que sustenta o topo visível tem seu próprio padrão em Sub-top surface pattern. O padrão monotônico organiza a deposição das linhas e pode reduzir a marca que a camada de apoio deixa transparecer. No Studio 2.9.1, monotonic é o padrão inicial desse ajuste. Ele abrange a região sólida contínua alcançada pelo topo. Para investigar marcas em uma tampa plana, mantenha o padrão da última camada e o restante do perfil fixos, varie o sub-top e compare as duas camadas no Preview. Avalie o resultado com a mesma iluminação na peça impressa.",
+    "src": [
+      "https://github.com/bambulab/BambuStudio/releases/tag/v02.09.01.70",
+      "https://github.com/bambulab/BambuStudio/blob/v02.09.01.70/src/libslic3r/PrintConfig.cpp#L2730-L2739",
+      "https://www.youtube.com/watch?v=rv_9i1PJiqY&t=413s"
+    ]
+  },
+  {
+    "id": "bambu.adhesion.first-layer-infill-width",
+    "domain": "bambu",
+    "title": "Largura do preenchimento e das paredes na primeira camada",
+    "tags": [
+      "initial_layer_infill_line_width",
+      "initial_layer_line_width",
+      "largura de linha",
+      "primeira camada",
+      "adesão"
+    ],
+    "symptoms": [
+      "quero melhorar a adesão do preenchimento sem engrossar as letras da base",
+      "infill da primeira camada se solta",
+      "first layer infill line width"
+    ],
+    "printers": [],
+    "applies_to": {
+      "bambu_studio": ">=2.8.3.66"
+    },
+    "confidence": "oficial",
+    "body": "Initial layer infill line width ajusta a largura dos trajetos de preenchimento da primeira camada. Initial layer line width controla os demais trajetos dessa camada, inclusive as paredes. Quando a largura específica do preenchimento está em 0, o Studio usa a largura de linha geral da primeira camada para o preenchimento também. Para um bico de 0,4 mm, a Bambu Lab cita 0,55 mm no preenchimento como exemplo de teste quando a adesão precisa melhorar. Confira primeiro a largura do perfil atual e altere só o preenchimento em uma amostra com a mesma placa, material e geometria. No Preview da primeira camada, observe a cobertura e os contornos. Examine a adesão na peça impressa. Mantenha a largura das paredes quando letras, furos ou cantos da base exigirem detalhe.",
+    "src": [
+      "https://github.com/bambulab/BambuStudio/releases/tag/v02.09.01.70",
+      "https://github.com/bambulab/BambuStudio/blob/v02.09.01.70/src/libslic3r/PrintConfig.cpp#L3994-L4005",
+      "https://www.youtube.com/watch?v=rv_9i1PJiqY&t=565s"
+    ]
+  },
+  {
+    "id": "bambu.support.tree-tip-diameter",
+    "domain": "bambu",
+    "title": "Diâmetro da ponta do suporte em árvore e marcas no detalhe",
+    "tags": [
+      "tree_support_tip_diameter",
+      "diâmetro da ponta",
+      "suporte em árvore",
+      "miniatura",
+      "remoção"
+    ],
+    "symptoms": [
+      "a ponta da árvore deixou uma marca grossa na miniatura",
+      "a ponta quebra antes de sustentar o balanço",
+      "tree support tip diameter"
+    ],
+    "printers": [],
+    "applies_to": {
+      "bambu_studio": ">=2.9.1.70"
+    },
+    "confidence": "oficial",
+    "body": "Tip diameter define o diâmetro inicial do galho no ponto de contato com o balanço. No Studio 2.9.1, procure o ajuste com suporte em árvore ativo e o modo desenvolvedor do fatiador habilitado. Uma ponta maior tende a sustentar melhor o detalhe, deixar uma marca maior e exigir mais esforço na remoção. Para uma miniatura, compare uma ponta mais fina mantendo a distância Z, a interface e o estilo de árvore iguais. O fatiador limita o diâmetro efetivo entre a largura de extrusão do suporte e o diâmetro do galho. Confira no Preview se o detalhe recebeu apoio e examine a marca depois da remoção.",
+    "src": [
+      "https://github.com/bambulab/BambuStudio/releases/tag/v02.09.01.70",
+      "https://github.com/bambulab/BambuStudio/blob/v02.09.01.70/src/libslic3r/PrintConfig.cpp#L6703-L6714",
+      "https://www.youtube.com/watch?v=rv_9i1PJiqY&t=948s"
+    ]
+  },
+  {
+    "id": "bambu.infill.conformal",
+    "domain": "bambu",
+    "title": "Preenchimento conformal em peças com contorno curvo",
+    "tags": [
+      "conformal_infill",
+      "preenchimento conformal",
+      "sparse infill",
+      "Zig Zag",
+      "Rectilinear"
+    ],
+    "symptoms": [
+      "quero que o preenchimento interno acompanhe o arco de cada camada",
+      "a opção conformal não aparece com o padrão atual",
+      "conformal infill curved contour"
+    ],
+    "printers": [],
+    "applies_to": {
+      "bambu_studio": ">=2.8.4.57"
+    },
+    "confidence": "oficial",
+    "body": "Conformal infill orienta o preenchimento interno esparso pelo contorno de cada camada. Em regiões curvas, os trajetos podem ficar radiais. Desde o Studio 2.8.4.57, o ajuste admite Zig Zag, Cross Zag, Rectilinear, Aligned Rectilinear e a região de malha externa do padrão Locked Zag (skin). Ative o preenchimento esparso e escolha um desses padrões para exibir a opção. O parâmetro pode ser aplicado por processo, objeto, parte ou modificador. As cascas superior e inferior, o preenchimento sólido e as pontes seguem seus próprios padrões. Compare os trajetos no Preview por tipo de linha. Para verificar resistência sob carga, ensaie a peça no material e na orientação de uso.",
+    "src": [
+      "https://github.com/bambulab/BambuStudio/releases/tag/v02.09.01.70",
+      "https://github.com/bambulab/BambuStudio/blob/v02.09.01.70/src/libslic3r/PrintConfig.cpp#L4514-L4523",
+      "https://github.com/bambulab/BambuStudio/blob/v02.08.04.57/src/slic3r/GUI/ConfigManipulation.cpp#L956-L959",
+      "https://www.youtube.com/watch?v=rv_9i1PJiqY&t=1163s"
+    ]
+  },
+  {
+    "id": "bambu.quality.visible-surface-density",
+    "domain": "bambu",
+    "title": "Densidade das superfícies visíveis de topo e fundo",
+    "tags": [
+      "top_surface_density",
+      "bottom_surface_density",
+      "densidade superficial",
+      "topo",
+      "fundo",
+      "textura decorativa"
+    ],
+    "symptoms": [
+      "o topo deixou linhas abertas apesar do preenchimento interno denso",
+      "quero um padrão aberto decorativo na face inferior",
+      "top surface density and bottom surface density"
+    ],
+    "printers": [],
+    "applies_to": {
+      "bambu_studio": ">=2.5.0.65"
+    },
+    "confidence": "oficial",
+    "body": "Top surface density e Bottom surface density controlam a cobertura dos trajetos nas faces visíveis de topo e fundo. A densidade do preenchimento esparso controla o miolo da peça. Para uma casca fechada, comece com 100% na face correspondente e confira se as linhas cobrem a região no Preview. Se a peça apresentar vãos, examine também a espessura e o número de camadas da casca, o apoio da camada anterior e a extrusão. Para obter uma textura decorativa com linhas mais espaçadas, reduza deliberadamente a densidade da face e refatie. No topo, 0% deixa apenas as paredes da camada. No fundo, o mínimo permitido é 10% e reduzir a cobertura pode prejudicar a adesão à mesa. Compare a aparência e a cobertura em uma amostra.",
+    "src": [
+      "https://github.com/bambulab/BambuStudio/blob/v02.09.01.70/src/libslic3r/PrintConfig.cpp#L2676-L2686",
+      "https://github.com/bambulab/BambuStudio/blob/v02.09.01.70/src/libslic3r/PrintConfig.cpp#L2707-L2718",
+      "https://www.youtube.com/watch?v=JSeFoQfyTlI&t=198s"
+    ]
+  },
+  {
     "id": "bambu.calibration.filament-temperature-tower",
     "domain": "bambu",
     "title": "Calibrar cada marca e modelo de filamento com torre de temperatura e teste multifunção",
@@ -57,8 +198,8 @@
     "printers": [],
     "applies_to": null,
     "confidence": "relato",
-    "body": "Compare orientações pela face de exposição, área de contato com a mesa e marcas de suporte. Para uma cúpula ou um relevo orgânico, reduza a altura só nas faixas em Z em que os degraus ficam visíveis. Compare a altura efetiva no Preview e o tempo previsto com o fatiamento de referência. Para pequenos vazios, confira a cobertura das linhas de topo antes de atribuir o defeito à altura de camada. Em um topo plano e fechado, a passadeira (ironing) é um teste de acabamento. Use Fuzzy Skin quando a textura fizer parte do desenho e preserve o relevo fino e as faces de encaixe.\n\nEm uma figura com cabeça arredondada, Alexandre Chappel comparou camadas grossas, finas e adaptativas. A versão adaptativa concentrou camadas finas no topo da cabeça e encurtou o tempo em relação à versão toda fina. Antes de repetir o teste, confirme a altura efetiva ao longo de Z no Preview, inclusive quando outro preset ou uma substituição por objeto foi selecionado.",
-    "src": ["https://www.youtube.com/watch?v=O8fadZCjRsk&t=690s", "https://www.youtube.com/watch?v=dhQ1ZQDUT30&t=215s", "https://www.youtube.com/watch?v=sXJYRCvDnmM&t=30s", "https://www.youtube.com/watch?v=WxpkxQZmCZ8&t=95s", "https://www.youtube.com/watch?v=gPW_mitgosw&t=405s", "https://www.youtube.com/watch?v=aQQ6eYBmHf0&t=480s"]
+    "body": "Compare orientações pela face de exposição, área de contato com a mesa e marcas de suporte. Para uma cúpula ou um relevo orgânico, reduza a altura só nas faixas em Z em que os degraus ficam visíveis. Compare a altura efetiva no Preview e o tempo previsto com o fatiamento de referência. Para pequenos vazios, confira a cobertura das linhas de topo antes de atribuir o defeito à altura de camada. Em um topo plano e fechado, a passadeira (ironing) é um teste de acabamento. Use Fuzzy Skin quando a textura fizer parte do desenho e preserve o relevo fino e as faces de encaixe.\n\nEm uma figura com cabeça arredondada, Alexandre Chappel comparou camadas grossas, finas e adaptativas. A versão adaptativa concentrou camadas finas no topo da cabeça e encurtou o tempo em relação à versão toda fina. Antes de repetir o teste, confirme a altura efetiva ao longo de Z no Preview, inclusive quando outro preset ou uma substituição por objeto foi selecionado.\n\nNa ferramenta de altura de camada variável, Adaptive distribui alturas segundo a geometria. Use Smooth para suavizar a passagem entre as faixas. Em um ombro de inclinação suave, confira a transição no Preview por altura de camada e compare o tempo estimado com o perfil uniforme. O controle de altura pode ser ajustado manualmente nas faixas que ainda mostram degraus.",
+    "src": ["https://www.youtube.com/watch?v=O8fadZCjRsk&t=690s", "https://www.youtube.com/watch?v=dhQ1ZQDUT30&t=215s", "https://www.youtube.com/watch?v=sXJYRCvDnmM&t=30s", "https://www.youtube.com/watch?v=WxpkxQZmCZ8&t=95s", "https://www.youtube.com/watch?v=gPW_mitgosw&t=405s", "https://www.youtube.com/watch?v=aQQ6eYBmHf0&t=480s", "https://www.youtube.com/watch?v=ZQUx6t00Obw&t=391s", "https://csm.bblcdn.com/hub/7c58718aaa2e40edab56efb87419a96a.pdf#page=54"]
   },
   {
     "id": "bambu.meta.verification-base",

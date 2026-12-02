@@ -1,6 +1,48 @@
 {
   "questions": [
     {
+      "q": "O desenho da camada sólida de baixo aparece na tampa lisa. Qual padrão sub-top devo comparar?",
+      "expect_topics": [
+        "bambu.quality.sub-top-pattern"
+      ],
+      "expect_rules": []
+    },
+    {
+      "q": "Com bico de 0,4 mm, quando vale testar 0,55 mm só no preenchimento da primeira camada para preservar letras na base?",
+      "expect_topics": [
+        "bambu.adhesion.first-layer-infill-width"
+      ],
+      "expect_rules": []
+    },
+    {
+      "q": "Como reduzir as marcas da ponta do suporte em árvore na miniatura e quais limites valem para seu diâmetro?",
+      "expect_topics": [
+        "bambu.support.tree-tip-diameter"
+      ],
+      "expect_rules": []
+    },
+    {
+      "q": "Quais padrões exibem o preenchimento conformal para acompanhar um contorno curvo por camada?",
+      "expect_topics": [
+        "bambu.infill.conformal"
+      ],
+      "expect_rules": []
+    },
+    {
+      "q": "Como deixar o topo ou o fundo com linhas decorativas mais abertas sem mudar a densidade do miolo?",
+      "expect_topics": [
+        "bambu.quality.visible-surface-density"
+      ],
+      "expect_rules": []
+    },
+    {
+      "q": "Como usar Adaptive e Smooth para suavizar as transições de altura de camada no ombro curvo de uma peça?",
+      "expect_topics": [
+        "bambu.quality.finish-curved-relief"
+      ],
+      "expect_rules": []
+    },
+    {
       "q": "Reduzi a escala Z da torre de temperatura. Como remapear as camadas dos degraus?",
       "expect_topics": ["bambu.calibration.filament-temperature-tower"],
       "expect_rules": []
