@@ -1,6 +1,37 @@
 {
   "questions": [
     {
+      "q": "Reduzi a escala Z da torre de temperatura. Como remapear as camadas dos degraus?",
+      "expect_topics": ["bambu.calibration.filament-temperature-tower"],
+      "expect_rules": []
+    },
+    {
+      "q": "Como calibrar cada marca e modelo de filamento e conferir as trocas nos degraus da torre de temperatura?",
+      "expect_topics": ["bambu.calibration.filament-temperature-tower"],
+      "expect_rules": []
+    },
+    {
+      "q": "Minha miniatura perdeu acabamento com Arachne e parede externa primeiro. Como comparar?",
+      "expect_topics": [
+        "bambu.quality.wall-order"
+      ],
+      "expect_rules": []
+    },
+    {
+      "q": "O teto do furo lateral cedeu e o pino prende. Como evitar suporte dentro do furo horizontal?",
+      "expect_topics": [
+        "bambu.dimensional.horizontal-hole-roof"
+      ],
+      "expect_rules": []
+    },
+    {
+      "q": "Como reforçar um suporte parafusado de rolo e orientar a peça para resistir à carga?",
+      "expect_topics": [
+        "bambu.strength.orientation"
+      ],
+      "expect_rules": []
+    },
+    {
       "q": "Posso imprimir ABS na minha A1?",
       "expect_topics": [
         "bambu.materials.abs-asa"

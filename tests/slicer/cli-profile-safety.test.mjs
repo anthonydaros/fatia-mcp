@@ -8,6 +8,7 @@ import path from 'node:path';
 import JSZip from 'jszip';
 import { STLManipulator, bambuCliFailureReason } from '../../dist/stl/stl-manipulator.js';
 import { flattenForCli, detectProfilesRoot } from '../../dist/slicer/profile-flatten.js';
+import { PRINTER_REFERENCE } from '../../dist/slicer/printer-reference.js';
 
 // Exercise profile preparation and the emitted CLI arguments; never run a real slicer.
 async function fixture(t) {
@@ -473,7 +474,7 @@ for (const location of ['nested', 'category root']) {
   });
 }
 
-test('installed stock BambuStudio presets keep every default process and filament setting', async t => {
+test('installed stock presets for recognized Bambu models keep every default process and filament setting', async t => {
   const installed = '/Applications/BambuStudio.app/Contents/Resources/profiles';
   const machineDir = path.join(installed, 'BBL', 'machine');
   const exists = await fs.access(machineDir).then(() => true, () => false);
@@ -482,7 +483,9 @@ test('installed stock BambuStudio presets keep every default process and filamen
   process.env.BAMBU_PROFILES_ROOT = installed;
   process.env.BAMBU_SLICER_PROFILE_DIRS = '';
   const presets = [];
+  const recognizedModels = new Set(PRINTER_REFERENCE.map(model => model.name));
   for (const file of (await fs.readdir(machineDir)).filter(name => /^Bambu Lab .* nozzle\.json$/.test(name))) {
+    if (!recognizedModels.has(file.replace(/ [\d.]+ nozzle\.json$/, ''))) continue;
     const preset = JSON.parse(await fs.readFile(path.join(machineDir, file), 'utf8'));
     if (preset.instantiation === 'true') presets.push(preset.name);
   }

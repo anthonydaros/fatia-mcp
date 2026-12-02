@@ -27,6 +27,7 @@ export const GCODE_SCAN_FACTS = [
 const MAX_LINE = 64 * 1024; // the sample has a 15 345 character line (machine_start_gcode); more than 64 KB is not a G-code line
 const COORD_LIMIT = 1e5; // mm: a coordinate word beyond this is garbage, not a move
 const CELL = 4; // mm, crossing grid
+const MAX_INTERFACE_RANGES = 64;
 const MAX_CELLS = 16384; // cells one segment may cover; a longer one (hostile input) is skipped and counted
 // The real X2D plate peaks at 3 174 segments per layer, 12 points per run, 584 config keys and 4 polygon vertices.
 const DEFAULT_LIMITS = { layerSegments: 500000, layerCells: 4000000, runPoints: 50000, work: 3e8, polyVertices: 256, keys: 10000, blockBytes: 4 * 2 ** 20 };
@@ -136,6 +137,8 @@ export function createGcodeScanner(options = {}) {
     const featIds = new Map([["", 0]]);
     let cur = 0, lastFeat = -1, lastSupportSeg = -1;
     const unknownFeatures = [];
+    const interfaceRanges = [];
+    let lastInterfaceLayer = -2, interfaceLayerCount = 0, interfaceRangeCount = 0, indexedInterfaceSegments = 0;
     // run (the non-extruding moves between two extrusions)
     let inRun = false, runLen = 0, runRetract = false, runLift = 0, runLayerChange = false, runFeat = -1, runPrevSeg = -1, runTrunc = false;
     const runPts = [];
@@ -432,6 +435,21 @@ export function createGcodeScanner(options = {}) {
         pendingPair = -1;
         if (!printing)
             return;
+        if (ft.interface && layer >= 0) {
+            indexedInterfaceSegments++;
+            if (layer !== lastInterfaceLayer) {
+                interfaceLayerCount++;
+                if (layer !== lastInterfaceLayer + 1) {
+                    interfaceRangeCount++;
+                    if (interfaceRangeCount <= MAX_INTERFACE_RANGES)
+                        interfaceRanges.push([layer + 1, layer + 1]);
+                }
+                else if (interfaceRangeCount <= MAX_INTERFACE_RANGES) {
+                    interfaceRanges[interfaceRanges.length - 1][1] = layer + 1;
+                }
+                lastInterfaceLayer = layer;
+            }
+        }
         if (ft.wall && width > 0 && width < minWallWidth)
             minWallWidth = width;
         if (ft.tower && z > towerMaxZ)
@@ -920,7 +938,15 @@ export function createGcodeScanner(options = {}) {
         if (supportSeen || supportOff) {
             const zeroWhy = supportSeen ? "" : `no support: ${cfg.enable_support === "0" ? "enable_support = 0 in the G-code's own config" : "slice_info support_used = false"}`;
             put("gcode.support_line_count", sum(ft => ft.support, "segs"), "executable block", "extrusion segments under '; FEATURE: Support*'", false, supportSeen ? supportNote : zeroWhy);
-            put("gcode.support_interface_line_count", sum(ft => ft.interface, "segs"), "executable block", "extrusion segments under '; FEATURE: Support interface'", false, supportSeen ? supportNote : zeroWhy);
+            const interfaceSegments = sum(ft => ft.interface, "segs");
+            put("gcode.support_interface_line_count", interfaceSegments, "executable block", "extrusion segments under '; FEATURE: Support interface'", false, supportSeen ? supportNote : zeroWhy);
+            if (complete && cfg.print_sequence === "by layer" && ["0", "false"].includes(cfg.spiral_mode)
+                && layers > 0 && Number(header["total layer number"]) === layers && badWords === 0
+                && indexedInterfaceSegments === interfaceSegments && unknownFeatures.length === 0) {
+                const interfaceEvidence = evidence["gcode.support_interface_line_count"];
+                interfaceEvidence.layers = { count: interfaceLayerCount, ranges_1based: interfaceRanges, omitted_ranges: interfaceRangeCount - interfaceRanges.length };
+                interfaceEvidence.notes += ". Ranges locate interface extrusion on the plate. Check its XY position beneath each overhang in Studio Preview.";
+            }
             if (ready && gPerMm.length)
                 put("gcode.support_weight_g", r3(sum(ft => ft.support, "grams")), "executable block", "sum of E of support segments x cross-section x density", false, zeroWhy);
             else
