@@ -4,6 +4,12 @@ export interface ScanEvidence {
     method: string;
     approx: boolean;
     notes: string;
+    /** Plate-wide layers with labelled support interface extrusion, numbered as in Studio Preview. */
+    layers?: {
+        count: number;
+        ranges_1based: [number, number][];
+        omitted_ranges: number;
+    };
 }
 export interface GcodeScanOptions {
     /** Label of the scanned file for the evidence map. */

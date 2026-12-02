@@ -15,7 +15,7 @@ test('profile inventory resolves dependencies and reports compatibility evidence
   await write('process', 'good', {instantiation:'true', inherits:'base'});
   await write('process', 'broken', {instantiation:'true', inherits:'absent'});
   await write('filament', 'condition', {instantiation:'true', compatible_printers_condition:'printer_model == "X"'});
-  const result = await listSlicerProfiles({ machine_preset:'Printer' }, {profilesRoot:root});
+  const result = await listSlicerProfiles({ machine_preset:'Printer' }, {profilesRoot:root, userProfileRoots:[]});
   const byName = Object.fromEntries(result.profiles.map(p => [p.name,p]));
   assert.equal(byName.good.compatibility.status, 'compatible');
   assert.equal(byName.good.inheritance.status, 'valid');

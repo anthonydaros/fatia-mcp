@@ -1,5 +1,54 @@
 [
   {
+    "id": "bambu.dimensional.horizontal-hole-roof",
+    "domain": "bambu",
+    "title": "Furo horizontal que achata no topo e fica inacessível ao suporte",
+    "tags": [
+      "furo horizontal",
+      "encaixe",
+      "saliência",
+      "orientação",
+      "furo em gota"
+    ],
+    "symptoms": [
+      "o topo do furo horizontal ficou achatado e prende o pino",
+      "não consigo tirar o suporte de dentro do furo lateral",
+      "horizontal bore sags at the crown"
+    ],
+    "printers": [],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "Em um furo com eixo paralelo à mesa, as camadas perto do topo do círculo avançam para dentro da abertura. Confira as últimas linhas nessa região e a possibilidade de remover o suporte. Se a orientação puder mudar, compare uma posição com o eixo do furo vertical. Quando a geometria puder ser editada e o encaixe admitir alívio na parte superior, avalie trocar o topo do círculo por duas faces inclinadas, formando uma gota. Para um alojamento que precisa apoiar por toda a circunferência, preserve a superfície funcional. Teste o encaixe em uma amostra com o mesmo material, orientação e perfil da peça final.",
+    "src": [
+      "https://www.youtube.com/watch?v=gPW_mitgosw&t=1620s",
+      "https://www.youtube.com/watch?v=gPW_mitgosw&t=1735s"
+    ]
+  },
+  {
+    "id": "bambu.support.preview-interface-under-detail",
+    "domain": "bambu",
+    "title": "Conferir a interface sob dobras internas e pequenos balanços",
+    "tags": ["suporte", "interface", "miniatura", "dobras", "preview"],
+    "symptoms": ["a dobra interna cedeu mesmo com suporte em árvore", "como conferir se o suporte encosta sob a mão da miniatura", "tree support missing interface under a small overhang"],
+    "printers": [],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "No Preview por tipo de linha, localize a primeira extrusão do detalhe suspenso. Volte até a camada prevista para a interface superior e confira a área coberta na mesma posição XY, considerando a distância Z de contato. A contagem de interface da mesa também inclui outras regiões. Se uma pequena saliência ficou sem apoio, compare o resultado de desativar Remove small overhangs ou pintar suporte ali. Verifique o acesso para remoção, o tempo e o material antes de escolher. Em uma miniatura, a autora encontrou árvores perto do defeito apesar da falta de interface sob o detalhe. O tamanho dos galhos, a distância Z e a densidade da interface exigem teste para o material e a peça.",
+    "src": ["https://www.youtube.com/watch?v=W9l3c-60-Xs&t=187s", "https://www.youtube.com/watch?v=ic1j4-f8kLc&t=205s", "https://www.youtube.com/watch?v=sXJYRCvDnmM&t=120s"]
+  },
+  {
+    "id": "bambu.quality.finish-curved-relief",
+    "domain": "bambu",
+    "title": "Reduzir degraus em capacetes, folhas e relevos curvos",
+    "tags": ["acabamento", "orientacao", "altura de camada", "curvas", "relevo"],
+    "symptoms": ["os degraus ficaram visíveis no topo do capacete", "as folhas curvas da guirlanda mostram anéis de camada", "stair stepping on a curved relief"],
+    "printers": [],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "Compare orientações pela face de exposição, área de contato com a mesa e marcas de suporte. Para uma cúpula ou um relevo orgânico, reduza a altura só nas faixas em Z em que os degraus ficam visíveis. Compare a altura efetiva no Preview e o tempo previsto com o fatiamento de referência. Para pequenos vazios, confira a cobertura das linhas de topo antes de atribuir o defeito à altura de camada. Em um topo plano e fechado, a passadeira (ironing) é um teste de acabamento. Use Fuzzy Skin quando a textura fizer parte do desenho e preserve o relevo fino e as faces de encaixe.\n\nEm uma figura com cabeça arredondada, Alexandre Chappel comparou camadas grossas, finas e adaptativas. A versão adaptativa concentrou camadas finas no topo da cabeça e encurtou o tempo em relação à versão toda fina. Antes de repetir o teste, confirme a altura efetiva ao longo de Z no Preview, inclusive quando outro preset ou uma substituição por objeto foi selecionado.",
+    "src": ["https://www.youtube.com/watch?v=O8fadZCjRsk&t=690s", "https://www.youtube.com/watch?v=dhQ1ZQDUT30&t=215s", "https://www.youtube.com/watch?v=sXJYRCvDnmM&t=30s", "https://www.youtube.com/watch?v=WxpkxQZmCZ8&t=95s", "https://www.youtube.com/watch?v=gPW_mitgosw&t=405s", "https://www.youtube.com/watch?v=aQQ6eYBmHf0&t=480s"]
+  },
+  {
     "id": "bambu.meta.verification-base",
     "domain": "bambu",
     "title": "Base de verificação do guia e definição de padrão de fábrica",
@@ -1483,15 +1532,17 @@
       "qual ordem de paredes uso para pinos e furos de encaixe",
       "walls printing order para precisão dimensional",
       "order of walls bambu studio encaixe",
-      "outer/inner ou inner/outer/inner"
+      "outer/inner ou inner/outer/inner",
+      "a miniatura piorou com Arachne e parede externa primeiro"
     ],
     "printers": [],
     "applies_to": null,
     "confidence": "relato",
-    "body": "`Order of walls` (`wall_sequence`): `inner wall/outer wall` (padrão), `outer wall/inner wall` ou `inner wall/outer wall/inner wall` (três paredes ou mais). A última, segundo criadores, reduz marcas de pisos sólidos sobre a parede visível; com balanços `inner/outer` é mais seguro `[relato]`.\n\n`Precise wall` (novo) ajusta o espaçamento da parede externa `[preset]`.\n\nNota do verificador (textos do Studio 2.8.4.57): `Precise wall` melhora a precisão da casca ajustando o espaçamento da parede externa; o Studio avisa que a parede externa precisa é ignorada a menos que a ordem das paredes seja inner/outer. Valores gravados da ordem das paredes: `inner wall/outer wall`, `outer wall/inner wall` e `inner-outer-inner wall`.\n\nPeças de encaixe: o playbook de Blender manda usar Walls Printing Order `Outer/Inner` ou `Inner/Outer/Inner` em peças com pinos e furos ou caixas de molde, 'para máxima precisão dimensional' [relato]. A equivalência com os valores do Studio (`outer wall/inner wall` e `inner wall/outer wall/inner wall`) é presumida pelos nomes; o playbook não dá mecanismo físico nem números e não menciona balanços. Divergência: o guia diz que, com balanços, `inner/outer` é mais seguro e que a parede externa precisa é ignorada a menos que a ordem seja inner/outer. Para a configuração do Studio prevalece o guia; trate a ordem para encaixes como teste (ver conflito registrado).",
+    "body": "`Order of walls` (`wall_sequence`): `inner wall/outer wall` (padrão), `outer wall/inner wall` ou `inner wall/outer wall/inner wall` (três paredes ou mais). A última, segundo criadores, reduz marcas de pisos sólidos sobre a parede visível; com balanços `inner/outer` é mais seguro `[relato]`.\n\n`Precise wall` (novo) ajusta o espaçamento da parede externa `[preset]`.\n\nNota do verificador (textos do Studio 2.8.4.57): `Precise wall` melhora a precisão da casca ajustando o espaçamento da parede externa; o Studio avisa que a parede externa precisa é ignorada a menos que a ordem das paredes seja inner/outer. Valores gravados da ordem das paredes: `inner wall/outer wall`, `outer wall/inner wall` e `inner-outer-inner wall`.\n\nPeças de encaixe: o playbook de Blender manda usar Walls Printing Order `Outer/Inner` ou `Inner/Outer/Inner` em peças com pinos e furos ou caixas de molde, 'para máxima precisão dimensional' [relato]. A equivalência com os valores do Studio (`outer wall/inner wall` e `inner wall/outer wall/inner wall`) é presumida pelos nomes; o playbook não dá mecanismo físico nem números e não menciona balanços. Divergência: o guia diz que, com balanços, `inner/outer` é mais seguro e que a parede externa precisa é ignorada a menos que a ordem seja inner/outer. Para a configuração do Studio prevalece o guia; trate a ordem para encaixes como teste (ver conflito registrado).\n\nEm quatro impressões de um mesmo ogro com bico de 0,4 mm, The Custom Corner observou novas marcas ao combinar Arachne com a parede externa primeiro. As duas mudanças foram simultâneas, o que impede atribuir o efeito a uma delas. Para investigar um relevo específico, mantenha a ordem e compare primeiro os geradores. Depois fixe o gerador e compare a ordem. Use a mesma orientação, o mesmo filamento e iluminação semelhante. Confira na prévia quais traços finos sobreviveram e avalie separadamente as marcas da remoção de suporte.",
     "src": [
       "guide:283-283",
-      "playbook:311-312"
+      "playbook:311-312",
+      "https://www.youtube.com/watch?v=aQQ6eYBmHf0&t=354s"
     ]
   },
   {
@@ -1751,14 +1802,17 @@
       "hook snapped along the layer lines",
       "best print orientation for strength",
       "layer lines splitting under load",
-      "qual face apoiar na mesa"
+      "qual face apoiar na mesa",
+      "reforço local de suporte de rolo perto dos parafusos"
     ],
     "printers": [],
     "applies_to": null,
     "confidence": "relato",
-    "body": "Em FDM a resistência ao longo do fio (XY) pode ser de 2 a 4 vezes a resistência entre camadas (Z) `[relato]`. Por isso um gancho em U ou L vai deitado, com as paredes percorrendo a curva. Peças com carga em dois eixos podem ganhar a 45° `[relato]`.\n\nPara escolher a face de apoio (a que fica sobre a mesa), use três critérios: área de contato, menor altura Z e suporte em faces ocultas.",
+    "body": "Em FDM a resistência ao longo do fio (XY) pode ser de 2 a 4 vezes a resistência entre camadas (Z) `[relato]`. Por isso um gancho em U ou L vai deitado, com as paredes percorrendo a curva. Peças com carga em dois eixos podem ganhar a 45° `[relato]`.\n\nPara escolher a face de apoio (a que fica sobre a mesa), use três critérios: área de contato, menor altura Z e suporte em faces ocultas.\n\nAlexandre Chappel compara duas orientações de uma alça. Quando os perímetros acompanham o comprimento da alça, a seção estreita fica menos exposta a abrir entre camadas. Em um braço para câmera, o autor reforça com modificadores apenas as regiões atravessadas pelos parafusos. Para um suporte de rolo, verifique no Preview a direção das paredes e a região de transferência de carga. A capacidade de carga depende também da geometria, do material, das fixações e do ensaio da peça pronta.",
     "src": [
-      "guide:302-304"
+      "guide:302-304",
+      "https://www.youtube.com/watch?v=gPW_mitgosw&t=532s",
+      "https://www.youtube.com/watch?v=gPW_mitgosw&t=1409s"
     ]
   },
   {

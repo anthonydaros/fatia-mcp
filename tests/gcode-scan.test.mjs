@@ -231,6 +231,40 @@ test("an unrecognised feature label is reported, not guessed", async () => {
   assert.match(r.evidence["gcode.layer_count"].notes, /Mystery/);
 });
 
+test("support interface ranges use Studio layer numbers and count only extrusion", async () => {
+  const exec = [
+    ...first(1, 1), ...feature("Support interface"), ext(2, 1), ext(3, 1),
+    ...layer(0.4), ...feature("Support interface"), ext(4, 1),
+    ...layer(0.6), ...feature("Support interface"), travel(5, 1), "G1 E0.2", ...feature("Support"), ext(6, 1),
+    ...layer(0.8), ...feature("Support interface"), ext(7, 1),
+  ];
+  const key = "gcode.support_interface_line_count";
+  const make = (cfg, options) => gcode(exec, cfg, options).replace("total layer number: 2", "total layer number: 4");
+  const result = await scan(make({ enable_support: "1" }));
+  assert.equal(result.facts[key], 4);
+  assert.deepEqual(result.evidence[key].layers, { count: 3, ranges_1based: [[1, 2], [4, 4]], omitted_ranges: 0 });
+  for (const input of [make({ print_sequence: "by object" }), make({ spiral_mode: "1" }), gcode(exec), make({}, { end: false })]) {
+    assert.equal((await scan(input, { allowPartial: true })).evidence[key].layers, undefined);
+  }
+  const unindexed = make({}).replace("; MACHINE_START_GCODE_END", "; MACHINE_START_GCODE_END\n; FEATURE: Support interface\nG1 X2 E0.3");
+  assert.equal((await scan(unindexed)).evidence[key].layers, undefined);
+  const withoutInterface = make({}).replaceAll("FEATURE: Support interface", "FEATURE: Support");
+  assert.deepEqual((await scan(withoutInterface)).evidence[key].layers, { count: 0, ranges_1based: [], omitted_ranges: 0 });
+});
+
+test("support interface ranges stay bounded without losing total layer coverage", async () => {
+  const exec = [];
+  for (let i = 1; i <= 134; i++) {
+    exec.push(...layer(i * 0.2), ...feature(i % 2 || i === 134 ? "Support interface" : "Outer wall"), ext(i, 1));
+  }
+  const input = gcode(exec).replace("total layer number: 2", "total layer number: 134");
+  const { layers } = (await scan(input)).evidence["gcode.support_interface_line_count"];
+  assert.equal(layers.count, 68);
+  assert.equal(layers.ranges_1based.length, 64);
+  assert.deepEqual(layers.ranges_1based.at(-1), [127, 127]);
+  assert.equal(layers.omitted_ranges, 3);
+});
+
 test("first layer: speed is the maximum, wall and infill apart, Custom is left out, area is length x width", async () => {
   const r = await scan(gcode([
     ...layer(0.2), "G1 Z.2", ...feature("Custom", 0.5, 12000), ext(5, 5), ext(5, 6), travel(10, 10),

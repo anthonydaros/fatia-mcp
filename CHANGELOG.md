@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.48] – 2026-12-02
+
+- Add field comparisons for miniature wall order, adaptive layers, load-bearing orientation and horizontal hole geometry to slicing guidance.
+- Show the Studio Preview layer ranges with actual support-interface extrusion in complete, layer-indexed G-code preflight reports.
+- Add searchable field guidance on checking contact under small overhangs and reducing stair steps on curved relief, with timestamped video sources.
+
 ## [1.1.47] – 2026-11-02
 
 - Compare two printer models through compare_slice_scenarios with whole-project coverage, preserved quality settings and explicit operating-cost assumptions. Keep the existing 32 tools and process-scenario mode.
