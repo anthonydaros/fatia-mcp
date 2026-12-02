@@ -23,6 +23,7 @@ const ID = /^[a-z0-9]+(\.[a-z0-9-]+)+$/;
 const FACT = /^(settings|printer|project|studio|mesh|gcode|blender|plate|filament|object)\.[a-z0-9_]+$/;
 const SRC = /^(guide|playbook):\d+-\d+$/;
 const VIDEO_SRC = /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}&t=\d+s$/;
+const PROFILE_SRC = /^https:\/\/makerworld\.com\/en\/models\/[1-9]\d*#profileId-[1-9]\d*$/;
 export const KB_FILES = ["rules.json", "facts.json", "bambu.topics.json", "blender.topics.json", "synonyms.json"];
 export const TUNING_FILES = ["tuning.json", "no_action.json", "tuning-facts.json"];
 /** Keys of manifest.files: the knowledge files, then the tuning files under tuning/. */
@@ -85,9 +86,9 @@ export function validateKnowledge(dir = path.join(ROOT, "knowledge"), evalFile =
     if (c.op === "in" && !Array.isArray(c.value)) err(where, "op in needs an array value");
   }
 
-  function checkSrc(item, where, allowVideo = false) {
-    if (!strArr(item.src) || !item.src.length || !item.src.every((s) => SRC.test(s) || (allowVideo && VIDEO_SRC.test(s)))) {
-      err(where, "src needs a guide or playbook line range" + (allowVideo ? ", or a timestamped YouTube source" : ""));
+  function checkSrc(item, where, allowFieldSource = false) {
+    if (!strArr(item.src) || !item.src.length || !item.src.every((s) => SRC.test(s) || (allowFieldSource && (VIDEO_SRC.test(s) || PROFILE_SRC.test(s))))) {
+      err(where, "src needs a guide or playbook line range" + (allowFieldSource ? ", a timestamped YouTube source or a specific MakerWorld print profile" : ""));
     }
   }
 

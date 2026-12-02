@@ -2,6 +2,8 @@
 
 ## [1.1.48] – 2026-12-02
 
+- Add filament calibration guidance for checking temperature changes against tower markings, comparing unsupported bridges and overhangs with one nozzle, and recording physical results before adopting a preset.
+- Clarify that unprotected travel and predicted crossings indicate a risk of nozzle contact. Physical contact requires observation during printing.
 - Add field comparisons for miniature wall order, adaptive layers, load-bearing orientation and horizontal hole geometry to slicing guidance.
 - Show the Studio Preview layer ranges with actual support-interface extrusion in complete, layer-indexed G-code preflight reports.
 - Add searchable field guidance on checking contact under small overhangs and reducing stair steps on curved relief, with timestamped video sources.

@@ -1,5 +1,17 @@
 [
   {
+    "id": "bambu.calibration.filament-temperature-tower",
+    "domain": "bambu",
+    "title": "Calibrar cada marca e modelo de filamento com torre de temperatura e teste multifunção",
+    "tags": ["calibração", "filamento", "torre de temperatura", "ponte", "balanço", "teste multifunção"],
+    "symptoms": ["a torre mostra temperaturas diferentes mas o bico fica na mesma temperatura", "como comparar marcas de filamento no mesmo bico", "temperature tower has no temperature changes"],
+    "printers": [],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "Identifique a marca, a linha e o material da bobina. Escolha os degraus da torre dentro da faixa recomendada pelo fabricante. Depois de fatiar, siga no G-code os comandos de temperatura do bico ativo (M104 ou M109). Confira a temperatura solicitada na primeira camada de cada degrau e a correspondência com a marcação na peça. Uma torre pode trazer números em relevo sem eventos de temperatura no projeto 3MF. Nesse caso, configure as trocas, fatie de novo e confira o arquivo final.\n\nNo corpo de prova, deixe livres as pontes e os balanços que serão avaliados. Para comparar bobinas com um teste multifunção, use uma só cor e o mesmo bico em todas as regiões. Confira no Preview o material e o bico atribuídos, especialmente se o projeto de origem era multicolorido. Registre marca e modelo do filamento, impressora, bico, perfil, temperaturas e resultado observado em cada degrau. Use a ponte, o balanço e o acabamento da peça impressa para decidir qual ajuste guardar no perfil daquela bobina.",
+    "src": ["https://makerworld.com/en/models/54325#profileId-56042", "https://makerworld.com/en/models/1469968#profileId-4088983"]
+  },
+  {
     "id": "bambu.dimensional.horizontal-hole-roof",
     "domain": "bambu",
     "title": "Furo horizontal que achata no topo e fica inacessível ao suporte",

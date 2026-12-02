@@ -1,6 +1,11 @@
 {
   "questions": [
     {
+      "q": "Como calibrar cada marca e modelo de filamento e conferir as trocas nos degraus da torre de temperatura?",
+      "expect_topics": ["bambu.calibration.filament-temperature-tower"],
+      "expect_rules": []
+    },
+    {
       "q": "Minha miniatura perdeu acabamento com Arachne e parede externa primeiro. Como comparar?",
       "expect_topics": [
         "bambu.quality.wall-order"

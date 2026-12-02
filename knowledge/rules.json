@@ -2334,7 +2334,7 @@
         "gcode.unprotected_travel_count"
       ]
     },
-    "problem": "O bico raspa linhas já impressas durante deslocamentos na mesma camada, bate em suportes e derruba peças; só a leitura do G-code detecta o defeito [bug conhecido, mitigações relato].",
+    "problem": "A contagem registra deslocamentos sem retração e sem subida de Z. Quando o trajeto previsto cruza linhas já depositadas ou suportes, há risco de raspagem. Confira a posição do cruzamento no Preview e observe a impressão para confirmar se houve contato do bico ou deslocamento da peça.",
     "solution": {
       "settings": null,
       "steps": [
