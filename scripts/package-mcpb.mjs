@@ -57,7 +57,8 @@ export function packageMcpb({ root = ROOT, outputPath = path.join(root, "fatia-m
   try {
     // Never pack the working tree: .gitignore is not read by mcpb, and local
     // credentials, certificates, and models can live beside the source.
-    for (const name of ["package.json", "package-lock.json", "manifest.json", "dist", "src", "knowledge", "LICENSE", "README.md"]) {
+    fs.mkdirSync(path.join(staging, "docs"));
+    for (const name of ["package.json", "package-lock.json", "manifest.json", "dist", "src", "knowledge", "docs/SETUP.md", "docs/X2D-CAMPO.md", "LICENSE", "README.md"]) {
       copyReleaseInput(path.join(root, name), path.join(staging, name));
     }
     for (const name of ["CONTRIBUTORS", "CONTRIBUTORS.md"]) {

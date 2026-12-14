@@ -185,7 +185,7 @@ export interface RunData {
   /** The delivered project sliced once on every plate (only when it has more than one): the loop itself judges one plate. */
   allPlates?: { measures: PlateMeasure[]; ms: number; error?: string };
   /** The plate (0-based, in the delivered project's numbering) the loop sliced and judged, and why. */
-  plate: { index: number; why: string; kind: "default" | "explicit" | "explicit_new_numbering" | "longest_plate" | "first_plate_unmeasured" };
+  plate: { index: number; count: number; why: string; kind: "default" | "explicit" | "explicit_new_numbering" | "longest_plate" | "first_plate_unmeasured" };
 }
 
 const sha256 = (bytes: Buffer) => crypto.createHash("sha256").update(bytes).digest("hex");
@@ -631,7 +631,7 @@ export async function prepareProject(input: PrepareInput, deps: PrepareDeps): Pr
       input, tuning: deps.tuning, printerPreset: deps.printerPreset, declared, source: { path: source, sha256_before: before, sha256_after: after }, p0, base,
       baseline, baselineError, rounds, items, stop, slices: { loop: loopSlices, retarget: retargetSlices, verification: verificationSlices, max: input.maxSlices },
       minutes: Math.round(((now() - started) / 60_000) * 100) / 100, best: input.dryRun ? undefined : best, bestWhy, pending, delivered, preflight: preflightRun, mesh, installed, warnings,
-      alternativeArtifacts, selectionError, layout, allPlates, plate: { index: plateIndex, why: plateWhy, kind: plateKind },
+      alternativeArtifacts, selectionError, layout, allPlates, plate: { index: plateIndex, count: isStl ? 1 : deliveredPlates, why: plateWhy, kind: plateKind },
     });
   } finally {
     await removeQuietly(work);

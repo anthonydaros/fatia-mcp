@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 test("MCPB archive preserves runtime and licenses without local secrets or pruning developer dependencies", { timeout: 180_000 }, async (t) => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "bambu-mcpb-test-"));
   t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
-  for (const name of ["package.json", "package-lock.json", "manifest.json", "dist", "src", "knowledge", "LICENSE", "README.md"]) {
+  for (const name of ["package.json", "package-lock.json", "manifest.json", "dist", "src", "knowledge", "docs", "LICENSE", "README.md"]) {
     fs.cpSync(path.join(ROOT, name), path.join(fixture, name), { recursive: true });
   }
   for (const name of ["native/local-secret.txt", "patches/local-secret.txt", "scripts/local-secret.txt", "bambu certs/embedded-key.pem", "bambu-mcp-config.json", "temp/private-model.stl", ".env.production", "unrelated.txt", "node_modules/typescript/developer-marker"]) {
@@ -30,6 +30,8 @@ test("MCPB archive preserves runtime and licenses without local secrets or pruni
   packageMcpb({ root: fixture, outputPath, quiet: true });
 
   const archive = await JSZip.loadAsync(fs.readFileSync(outputPath));
+  assert.ok(archive.file("docs/SETUP.md"));
+  assert.ok(archive.file("docs/X2D-CAMPO.md"));
   for (const name of ["manifest.json", "package.json", "dist/index.js", "src/index.ts", "knowledge/rules.json", "knowledge/manifest.json", "knowledge/tuning/tuning.json", "knowledge/tuning/no_action.json", "knowledge/tuning/tuning-facts.json", "LICENSE", "README.md", "CONTRIBUTORS.md", "node_modules/three/LICENSE"]) {
     assert.ok(archive.file(name), `missing release file: ${name}`);
   }

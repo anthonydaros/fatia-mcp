@@ -18,6 +18,25 @@ const topIds = (query, limit = 3, printer) => {
   return found.noMatch ? [] : found.hits.map((h) => h.topic.id);
 };
 
+test("X2D field cases surface by job and keep the limits of their evidence", () => {
+  const cases = [
+    ["PLA Lite cinza Dry Box AMS 2 Pro 14 mm", "bambu.x2d.dry-box-pla-lite", /14 mm³\/s.*Resultado físico final pendente/],
+    ["estrela de Natal PLA Velvet marrom cinco pinos", "bambu.x2d.velvet-christmas-star", /12 mm³\/s.*primeira face/],
+    ["eSUN PLA Basic calibração por carretel", "bambu.x2d.material-calibration", /sem resultado físico confirmado/],
+    ["dispenser de pilhas AA AAA PLA Lite", "bambu.x2d.utility-battery-dispenser", /ficaram sem confirmação/],
+    ["coroa de Natal PLA Velvet verde pontas", "bambu.x2d.velvet-green-wreath", /65 mm\/s.*avaliação física/],
+    ["estêncil de café em PETG levantou", "bambu.x2d.petg-stencil-first-layer", /20 mm\/s.*35 mm\/s/],
+    ["porta-velas alto X2D erro colisão por objeto", "bambu.x2d.sequential-tall-candleholders", /166 mm.*133 mm.*sem confirmação/],
+    ["SUNLU PLA Marble Oreo Benchy X2D", "bambu.x2d.sunlu-marble-oreo-benchy", /210 °C.*10 mm³\/s.*sem validação física/],
+    ["bailarina duas partes e pino PLA Velvet", "bambu.x2d.velvet-ballerina-split", /Encaixe e aparência/],
+  ];
+  for (const [query, id, evidence] of cases) {
+    assert.ok(topIds(query, 3, "x2d").includes(id), query);
+    assert.equal(kb.topicById.get(id).confidence, "relato");
+    assert.match(kb.topicById.get(id).body, evidence);
+  }
+});
+
 /** hit@1, hit@3 and rule-via-topic of the eval questions, searched for one printer (undefined = none named). */
 function evalRates(printer) {
   let hit1 = 0, hit3 = 0, withRules = 0, ruleHits = 0;

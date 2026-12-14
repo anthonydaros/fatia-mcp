@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.50] – 2026-12-14
+
+- Document FORMA installation and first model in local MCP clients. Add searchable field cases for tall sequential parts and SUNLU Marble Oreo.
+
+- Add searchable X2D field cases for PLA Lite, PLA Velvet, PETG interfaces, calibration and final plate validation. Document local stdio setup for Google Antigravity and Gemini CLI.
+
+- Add local FORMA Desktop modeling on macOS with automatic launch, isolated projects and validated STL export. Edit dense meshes with FORMA’s bundled Manifold kernel and retire the Blender bridge.
+
+- Add X2D 0.4 mm retraction defaults and guidance on checking PETG travel from the prime tower to the model.
+- Add opt-in local SQLite print history for measured attempts, physical feedback and explicitly approved profile revisions. Consult the history before Bambu Studio prepares a project.
+
 ## [1.1.49] – 2026-12-02
 
 - Add searchable Studio guidance on sub-top patterns, initial-layer infill width, tree support tip diameter, conformal sparse infill, and visible top and bottom surface density. Reference the tagged Studio release and source alongside the video demonstrations.

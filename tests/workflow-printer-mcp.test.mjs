@@ -11,7 +11,7 @@ test('printer comparison is exposed through the existing tool and validates mode
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'fatia-printer-mcp-')),client=new Client({name:'printer-compare-test',version:'1'});
  t.after(async()=>{await client.close();await fs.rm(dir,{recursive:true,force:true});});
  await client.connect(new StdioClientTransport({command:process.execPath,args:[path.join(root,'dist/index.js'),'--stdio'],cwd:dir,stderr:'pipe',env:{PATH:process.env.PATH||'',BAMBU_MODEL:'',FATIA_OUTPUT_DIR:path.join(dir,'outputs')}}));
- const tools=(await client.listTools()).tools;assert.equal(tools.length,32);
+ const tools=(await client.listTools()).tools;assert.equal(tools.length,30);
  const schema=tools.find(t=>t.name==='compare_slice_scenarios').inputSchema;
  assert.ok(schema.properties.printers,'the existing comparison tool accepts two printer targets');
  const empty=await client.callTool({name:'compare_slice_scenarios',arguments:{path:path.join(dir,'missing.3mf')}});

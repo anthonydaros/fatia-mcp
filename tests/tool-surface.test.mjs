@@ -13,11 +13,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const KEPT_TOOLS = [
   "compare_print_orientations", "analyze_print_waste", "create_calibration_project", "check_filament_availability", "analyze_mesh_health",
   "list_slicer_profiles", "compare_projects", "compare_slice_scenarios", "extract_3mf_objects", "estimate_print_cost", "create_fit_test",
-  "blender_mcp_call", "blender_mcp_edit_model", "blender_mcp_status", "center_model", "consult_knowledge", "extend_stl_base",
+  "forma_model", "center_model", "consult_knowledge", "extend_stl_base",
   "get_slice_settings", "get_stl_info", "lay_flat", "list_3mf_plate_objects", "list_templates", "merge_vertices", "open_in_slicer",
   "prepare_print_project", "preflight_check", "rotate_stl", "save_template", "scale_stl", "slice_stl", "slice_with_template", "slicer_info",
 ].sort();
 const REMOVED_TOOLS = [
+  "blender_mcp_call", "blender_mcp_edit_model", "blender_mcp_status",
   "get_printer_status", "get_printer_filaments", "resolve_3mf_ams_slots", "list_printer_files", "bambu_connect_import_file",
   "camera_snapshot", "delete_printer_file", "upload_gcode", "upload_file", "start_print", "start_print_job", "cancel_print",
   "pause_print", "resume_print", "x2d_native_control", "clear_hms_errors", "set_print_speed", "set_airduct_mode", "reread_ams_rfid",
@@ -38,7 +39,7 @@ async function connect(t) {
   return client;
 }
 
-test("the server registers exactly the slicing, tuning, knowledge, STL/3MF and Blender tools", async (t) => {
+test("the server registers exactly the slicing, tuning, knowledge, STL/3MF and Forma tools", async (t) => {
   const client = await connect(t);
   const names = (await client.listTools()).tools.map((tool) => tool.name).sort();
   assert.deepEqual(names, KEPT_TOOLS);
