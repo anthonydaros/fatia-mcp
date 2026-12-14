@@ -114,7 +114,7 @@ const sameMaterial = (a, b) => same(a?.brand, b?.brand) && same(a?.product, b?.p
 const featureEvidence = (feature) => feature === "bridges" ? "bridge_span_mm" : feature === "flat_top" ? "top_area_mm2" : undefined;
 const featureSettings = { bridges: ["bridge_speed", "bridge_flow"], flat_top: ["ironing_type", "ironing_flow", "ironing_speed", "ironing_spacing"] };
 const dualNozzleModels = new Set(["x2d", "h2d", "h2dpro", "h2c"]);
-const knownPrinter = (value) => !!value?.model && value.model !== "unknown" && !!value.nozzle_mm && !!value.nozzle_flow && !!value.bed &&
+const knownPrinter = (value) => !!value?.model && value.model !== "unknown" && !!value.nozzle_mm && !!value.nozzle_flow && !!value.nozzle_type && !!value.bed &&
     (!dualNozzleModels.has(value.model) || value.nozzle_role === "principal" || value.nozzle_role === "auxiliary");
 function profileReview(attempt, query, revision) {
     const review = [];

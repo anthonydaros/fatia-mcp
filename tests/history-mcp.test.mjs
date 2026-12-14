@@ -9,7 +9,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { buildLayoutProject } from "./fixtures/layout-project.mjs";
 
-const printer = { model: "x2d", nozzle_mm: 0.4, nozzle_flow: "standard", nozzle_role: "principal", bed: "textured_plate" };
+const printer = { model: "x2d", nozzle_mm: 0.4, nozzle_flow: "standard", nozzle_role: "principal", nozzle_type: "hardened_steel", bed: "textured_plate" };
 const pla = { brand: "Bambu Lab", product: "PLA Lite", family: "PLA" };
 const volt = { brand: "Volt 3D", product: "PLA Test", family: "PLA" };
 const subject = { printer, material: pla, feature: "bridges", studio: "02.09.02.62", presets: "02.09.00.89" };
@@ -76,7 +76,8 @@ test("history survives reconnect, deduplicates writes and only recommends approv
   assert.equal(exact.matches[0].feedback.find(item => item.id === feedback.id).actual_seconds, 2970);
   assert.equal(exact.profiles[0].profile_id, profile.profile_id);
   const { nozzle_role, ...unknownNozzle } = printer;
-  for (const lookupPrinter of [unknownNozzle, { ...printer, nozzle_role: "auxiliary" }]) {
+  const { nozzle_type, ...unknownNozzleType } = printer;
+  for (const lookupPrinter of [unknownNozzle, unknownNozzleType, { ...printer, nozzle_role: "auxiliary" }]) {
     const lookup = await b.call("find_print_history", { ...subject, printer: lookupPrinter, source_sha256: attempt.source_sha256, plate_index: 0 });
     assert.equal(lookup.matches[0].id, attempt.id);
     assert.deepEqual(lookup.profiles, []);
