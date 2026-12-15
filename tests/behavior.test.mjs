@@ -85,7 +85,7 @@ function parseJsonResult(toolResult) {
 
 function assertCommonToolPresence(listToolsResult) {
   const names = listToolsResult.tools.map((tool) => tool.name);
-  for (const name of ["list_3mf_plate_objects", "get_stl_info", "forma_model", "slice_stl", "slicer_info", "prepare_print_project"]) {
+  for (const name of ["list_3mf_plate_objects", "get_stl_info", "sculta_model", "slice_stl", "slicer_info", "prepare_print_project"]) {
     assert.ok(names.includes(name), `${name} tool must be registered`);
   }
   for (const removed of ["print_3mf", "get_printer_status", "upload_file", "start_print", "bambu_connect_import_file"]) {

@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.51] – 2026-12-15
+
+- Use native Sculta for AI modeling and STL edits. Export validated STLs from an isolated strict session and document installation and first use.
+
 ## [1.1.50] – 2026-12-14
 
 - Document FORMA installation and first model in local MCP clients. Add searchable field cases for tall sequential parts and SUNLU Marble Oreo.

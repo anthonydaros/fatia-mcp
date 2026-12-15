@@ -24,7 +24,7 @@ export declare const KNOWLEDGE_TOOLS: readonly [{
             readonly domain: {
                 readonly type: "string";
                 readonly enum: readonly ["bambu", "blender", "both"];
-                readonly description: "Restrict to Bambu Studio or legacy Blender reference entries. Default both. Use forma_model for CAD on macOS.";
+                readonly description: "Restrict to Bambu Studio or legacy Blender reference entries. Default both. Use sculta_model for local CAD.";
             };
             readonly bambu_model: {
                 readonly type: "string";

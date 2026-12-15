@@ -11,7 +11,7 @@ import path from "path";
 import { createServer as createHttpServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { STLManipulator, SLICER_TYPES, normalizeSlicerType, } from "./stl/stl-manipulator.js";
-import { FORMA_TOOLS, formaModel } from "./forma-desktop.js";
+import { SCULTA_TOOL, scultaModel } from "./sculta.js";
 import { analyze3MFPlateObjects, extractBambuTemplateSettings, parse3MF, readSliceResults } from './3mf_parser.js';
 import { settingsReport } from './slicer/project-settings.js';
 import { openInSlicer } from "./slicer/open-in-slicer.js";
@@ -440,9 +440,9 @@ if (!fs.existsSync(TEMP_DIR)) {
     fs.mkdirSync(TEMP_DIR, { recursive: true });
 }
 const SERVER_INSTRUCTIONS = [
-    "On macOS, FORMA Desktop is the default for parametric models and STL edits. Use forma_model. It opens FORMA automatically and uses its bundled mesh kernel for dense STL files.",
-    "Prepare parts for Bambu Studio with FORMA Desktop for modeling. The user prints from the Bambu Studio GUI: do not start a print.",
-    "When the user sends, names or exports a part (STL, 3MF, .gcode.3mf), call preflight_check FIRST, before slice_stl, open_in_slicer or forma_model on an existing STL. After slice_stl, call it again on the output with checks.gcode true. Report blockers first, then warnings; show tips only if asked.",
+    "Use sculta_model for parametric models and STL edits with the local headless Sculta engine. Write Sculta-Pipe in millimeters. For STL edits provide explicit sources; they are available as input-1.stl, input-2.stl, and so on.",
+    "Model with Sculta, then verify dimensions and prepare the STL for Bambu Studio. The user prints from the Bambu Studio GUI: do not start a print.",
+    "When the user sends, names or exports a part (STL, 3MF, .gcode.3mf), call preflight_check FIRST, before slice_stl, open_in_slicer or sculta_model on an existing STL. After slice_stl, call it again on the output with checks.gcode true. Report blockers first, then warnings; show tips only if asked.",
     "Before choosing settings or preparing a print, call consult_knowledge with the exact printer, filament product, and feature or symptom when known. Use it for print defects and mesh preparation too. Cite the topic IDs. Field results apply to the stated job only; distinguish verified slicer settings, slicer estimates, and physical feedback. Confirm the active nozzle and physical AMS slot in Studio for X2D jobs.",
     "Every knowledge entry and every finding carries a confidence tag: preset, oficial and bug conhecido are strong; relato, hipotese and nao verificado are weak, so say when you rely on one and never present it as certain.",
     "Findings and knowledge-base fixes are proposals: describe them and ask before changing anything, unless the finding's approval says it may be applied automatically.",
@@ -848,7 +848,7 @@ class BambuPrinterMCPServer {
             },
             ...PROFILE_TOOLS, ...COMPARE_PROJECT_TOOLS, ...GEOMETRY_TOOLS, ...COST_TOOLS, ...SCENARIO_TOOLS,
             ...ORIENTATION_TOOLS, ...WASTE_TOOLS, ...CALIBRATION_TOOLS, ...INVENTORY_TOOLS, ...MESH_HEALTH_TOOLS,
-            ...FORMA_TOOLS,
+            SCULTA_TOOL,
             ...KNOWLEDGE_TOOLS.map(tool => ({ ...tool, inputSchema: { ...tool.inputSchema, required: "required" in tool.inputSchema ? [...tool.inputSchema.required] : [] } })),
             ...PREPARE_TOOLS.map(tool => ({ ...tool, inputSchema: { ...tool.inputSchema, required: [...tool.inputSchema.required] } })),
             ...(this.printHistory ? HISTORY_TOOLS : []),
@@ -1455,8 +1455,8 @@ class BambuPrinterMCPServer {
                             throw new Error("Missing required parameter: stl_path");
                         result = await this.stlManipulator.layFlat(String(args.stl_path));
                         break;
-                    case "forma_model":
-                        result = await formaModel(args, extra.signal);
+                    case "sculta_model":
+                        result = await scultaModel(args, extra.signal);
                         break;
                     default:
                         throw new McpError(ErrorCode.MethodNotFound, `Unknown tool: ${name}`);
