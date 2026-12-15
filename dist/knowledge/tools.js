@@ -15,7 +15,7 @@ export const KNOWLEDGE_TOOLS = [
             properties: {
                 query: { type: "string", minLength: 1, maxLength: MAX_QUERY, description: "Symptom, question or setting key, e.g. \"o bico arrasta na peça\" or \"z_hop_types\"." },
                 id: { type: "string", description: "Exact topic or rule id from an earlier result; returns it in full." },
-                domain: { type: "string", enum: ["bambu", "blender", "both"], description: "Restrict to Bambu Studio or legacy Blender reference entries. Default both. Use forma_model for CAD on macOS." },
+                domain: { type: "string", enum: ["bambu", "blender", "both"], description: "Restrict to Bambu Studio or legacy Blender reference entries. Default both. Use sculta_model for local CAD." },
                 bambu_model: { type: "string", description: "Printer model (x2d, a1, a1mini, h2d, ...). Entries for other printers rank lower. Default BAMBU_MODEL." },
                 limit: { type: "integer", minimum: 1, maximum: 8, description: "Topics to return. Default 4." },
                 detail: { type: "string", enum: ["brief", "full"], description: "brief = title and a 60-word excerpt; full = whole body and rule fixes. Default brief for query, full for id." },

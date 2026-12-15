@@ -100,7 +100,7 @@ Abra uma nova sessão e confira o servidor com `codex mcp list`.
 
 ### Google Antigravity e Gemini CLI
 
-Use o Fatia no mesmo computador onde estão os modelos, o Bambu Studio e, no macOS, o FORMA Desktop. Depois de compilar, registre o MCP local. Os comandos abaixo usam a X2D como exemplo. Nos dois, substitua os caminhos e confirme o perfil da sua impressora.
+Use o Fatia no mesmo computador onde estão os modelos, o Bambu Studio e o Sculta. Depois de compilar, registre o MCP local. Os comandos abaixo usam a X2D como exemplo. Nos dois, substitua os caminhos e confirme o perfil da sua impressora.
 
 ```bash
 agy mcp add --env BAMBU_MODEL=x2d --env NOZZLE_DIAMETER=0.4 \
@@ -116,7 +116,7 @@ gemini mcp add --scope user -e BAMBU_MODEL=x2d -e NOZZLE_DIAMETER=0.4 \
   /caminho/do/fatia-mcp/dist/index.js
 ```
 
-Verifique com `agy mcp list` ou `gemini mcp list` e abra uma nova sessão. Peça ao assistente “Use o Fatia MCP para consultar o perfil da estrela de Natal em PLA Velvet marrom na X2D”. Se quiser preservar resultados futuros de impressões, adicione `FATIA_HISTORY_DB` com um caminho absoluto para um SQLite privado. No macOS, o pedido de modelagem usa `forma_model` e o FORMA local. Esses comandos registram o Fatia no cliente local. [Antigravity MCP](https://antigravity.google/docs/mcp/) · [Gemini CLI MCP](https://geminicli.com/docs/tools/mcp-server/)
+Verifique com `agy mcp list` ou `gemini mcp list` e abra uma nova sessão. Peça ao assistente “Use o Fatia MCP para consultar o perfil da estrela de Natal em PLA Velvet marrom na X2D”. Se quiser preservar resultados futuros de impressões, adicione `FATIA_HISTORY_DB` com um caminho absoluto para um SQLite privado. Os pedidos de modelagem usam `sculta_model` e o Sculta local. Esses comandos registram o Fatia no cliente local. [Antigravity MCP](https://antigravity.google/docs/mcp/) · [Gemini CLI MCP](https://geminicli.com/docs/tools/mcp-server/)
 
 ## Verificar sem fatiar
 
@@ -164,6 +164,7 @@ MCP_TRANSPORT=stdio
 | `TEMP_DIR` | pasta temporária privada | Arquivos de trabalho. A pasta criada automaticamente é removida no encerramento; caminhos relativos partem da pasta de execução do servidor. |
 | `FATIA_OUTPUT_DIR` | `~/.fatia-mcp/outputs` | Resultados persistentes. Não são removidos no encerramento; `prepare_print_project.output_dir` substitui o destino para uma chamada. |
 | `MCP_TRANSPORT` | `stdio` | Transporte: `stdio` ou `streamable-http`. |
+| `SCULTA_MCP_PATH` | `~/.local/bin/sculta-mcp` | Caminho absoluto do executável nativo para modelagem local. |
 | `FATIA_HISTORY_DB` | desativado | Caminho absoluto do banco SQLite privado de histórico de impressão. Disponível via `stdio`. |
 | `MCP_HTTP_HOST` | `127.0.0.1` | Endereço local de escuta HTTP. |
 | `MCP_HTTP_PORT` | `3000` | Porta HTTP. |
@@ -195,41 +196,36 @@ O padrão recomendado para aplicativos locais é `stdio`. Para HTTP, configure `
 
 Host e Origin são validados. O navegador precisa usar a origem do endpoint ou uma origem explicitamente incluída em `MCP_HTTP_ALLOWED_ORIGINS`; clientes nativos sem Origin são aceitos. O modo sem estado cria um transporte por requisição. Esse transporte local não oferece autenticação para hospedagem pública.
 
-## FORMA Desktop no macOS
+## Sculta
 
 ### Instalação
 
-1. Veja em **Sobre Este Mac** se o computador usa Apple Silicon ou Intel. Baixe o DMG correspondente nas [versões oficiais do FORMA](https://github.com/3d3dcanada/forma-desktop/releases/tag/v2.9.1). Na versão 2.9.1, `aarch64.dmg` é para Apple Silicon e `x64.dmg` é para Intel.
-2. Abra o DMG, arraste `FORMA.app` para **Aplicativos** e abra-o pelo Finder uma vez. O Fatia procura exatamente `/Applications/FORMA.app`. O aplicativo inclui o ambiente Python e o Manifold usados pelo Fatia.
-3. Instale o Fatia e registre o servidor no cliente conforme as seções anteriores. Use o mesmo Mac para o servidor, os modelos e o FORMA. No Gemini CLI, use o registro local acima. Os caminhos dos arquivos pertencem ao Mac em que o servidor roda.
-4. Com o FORMA aberto, verifique o serviço local. A resposta esperada inclui `ok: true`, `service: "forma-cad"` e `contractVersion: "0.9.0"`. Em chamadas normais o Fatia abre o aplicativo se necessário.
+1. Baixe o arquivo e o checksum correspondentes ao seu sistema nas [versões oficiais do Sculta](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7). No Mac, rode `uname -m` para escolher `sculta-macos-aarch64.tar.gz` (Apple Silicon) ou `sculta-macos-x86_64.tar.gz` (Intel).
+2. No diretório do download, confira o SHA-256 com `shasum -a 256 sculta-macos-aarch64.tar.gz` e compare com o checksum publicado para o seu arquivo.
+3. No macOS ou Linux, extraia e instale os dois executáveis em `~/.local/bin`. No exemplo, use o nome do arquivo que você baixou.
 
 ```bash
-curl --fail --silent --show-error http://127.0.0.1:4193/forma/health
+mkdir -p "$HOME/.local/bin"
+tar -xzf sculta-macos-aarch64.tar.gz sculta sculta-mcp
+install -m 755 sculta sculta-mcp "$HOME/.local/bin/"
+"$HOME/.local/bin/sculta" --version
 ```
 
-Se a conexão falhar, confira se o aplicativo terminou de abrir e se está em `/Applications`. Se o contrato divergir, confira a versão do FORMA. Para verificar o lado do MCP, use também `--check` e execute o primeiro exemplo no cliente.
+No Windows, extraia a distribuição x64 e configure `SCULTA_MCP_PATH` com o caminho absoluto de `sculta-mcp.exe`. Faça o mesmo em macOS ou Linux se escolher outro diretório. O Fatia procura o binário nativo em `~/.local/bin` por padrão. Abra uma nova sessão do Codex, Gemini CLI ou Claude após atualizar a configuração do Fatia. A ferramenta `sculta_model` inicia o Sculta por chamada.
 
-### Primeiro modelo paramétrico
+### Uso pela IA
 
-No cliente, peça “Use `forma_model` para criar um bloco de 30 × 20 × 5 mm e salve em um novo STL na minha pasta Downloads”. Uma chamada equivalente usa estes argumentos. Substitua o caminho por um caminho absoluto cujo diretório já exista.
+Peça “Use `sculta_model` para criar um bloco de 30 × 20 × 5 mm e exporte um STL novo”. A chamada equivalente fica assim, com um caminho absoluto em um diretório existente.
 
 ```json
 {
-  "features": [
-    { "type": "box", "params": { "size": [30, 20, 5] }, "mode": "add" }
-  ],
+  "code": "part = box(30, 20, 5)",
+  "part": "part",
   "output_path": "/Users/seu-usuario/Downloads/bloco-30x20x5.stl"
 }
 ```
 
-O retorno informa o arquivo, os limites geométricos em milímetros e a contagem de triângulos. Confira as dimensões no app. Para compor uma peça, encadeie primitivas em `features` na ordem do modelo. Use `add` para acrescentar, `cut` para subtrair, `intersect` para manter a interseção e `transform.pos` para o deslocamento em milímetros.
-
-### Editar um STL existente
-
-- Passe `stl_sources` com os caminhos absolutos de até oito STLs fechados e indique um novo `output_path`. O Fatia mantém as coordenadas de entrada ao unir as peças.
-- O caminho CAD aceita malhas de até 600 triângulos. Para unir vários STLs, editar malhas maiores ou usar `mesh_edit`, o Fatia usa o Manifold incluído no FORMA. `target_edge_mm` subdivide arestas longas e `simplify_tolerance_mm` limita a simplificação. O resultado é um STL para abrir como malha.
-- Abra o STL no Bambu Studio, confira a orientação, a escala e o encaixe e faça o fatiamento com a impressora e o bico reais. Se a chamada CAD expirar durante uma edição, confira no FORMA o projeto indicado no erro antes de repetir. Para outro resultado, use um novo nome de saída.
+Para editar um STL, passe o caminho absoluto em `stl_sources` e carregue a cópia com `part = load("input-1.stl")`. Para vários, use `input-2.stl`, `input-3.stl` e `input-4.stl` na ordem dos caminhos. Use milímetros. Para exportar um sólido específico de um programa que mantém vários sólidos, indique seu nome em `part`. Cada chamada usa um diretório temporário isolado e entrega o resultado em um caminho novo. Confira `dimensions_mm`, abra o STL no Bambu Studio e fatie com a máquina e o bico corretos. [Linguagem e formatos do Sculta](https://github.com/wrong-nebula/sculta/blob/v0.4.7/docs/reference/language-and-formats.md).
 
 <a id="optional-code-mode"></a>
 

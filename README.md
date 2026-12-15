@@ -123,7 +123,7 @@ Ao terminar a preparação:
 - **Comparar alternativas:** mostrar estimativas para duas impressoras, diferentes configurações ou orientações e salvar projetos separados para você revisar.
 - **Planejar material e custo:** consultar consumo registrado no arquivo fatiado, comparar com o estoque que você informar e calcular custos com seus preços.
 - **Criar testes:** gerar peças de encaixe e projetos de calibração para fluxo, temperatura e retração.
-- **Modelar no Forma Desktop:** criar peças paramétricas, refinar ou unir STLs no macOS.
+- **Modelar com Sculta:** criar peças paramétricas e editar STLs por instruções da IA.
 
 O código atual oferece **30 ferramentas de base**, mais quatro ferramentas de histórico quando habilitado. Uma versão publicada anteriormente pode ter menos; peça ao assistente para listar as ferramentas da sua instalação.
 
@@ -167,6 +167,7 @@ O código atual oferece **30 ferramentas de base**, mais quatro ferramentas de h
 
 | Ferramenta | Para que serve |
 |---|---|
+| `sculta_model` | Cria ou edita malhas com Sculta-Pipe e exporta um novo STL validado. |
 | `get_stl_info` | Mostra informações básicas do modelo. |
 | `scale_stl` | Altera o tamanho da peça. |
 | `rotate_stl` | Gira a peça. |
@@ -179,13 +180,9 @@ O código atual oferece **30 ferramentas de base**, mais quatro ferramentas de h
 | `create_calibration_project` | Gera projetos separados para testar fluxo, temperatura ou retração. |
 | `analyze_mesh_health` | Analisa bordas, orientação das faces, duplicações e componentes da malha. |
 
-### Modelagem com Forma Desktop no macOS
+### Modelagem com Sculta
 
-Veja o [passo a passo de instalação e primeiro modelo](docs/SETUP.md#forma-desktop-no-macos), incluindo o diagnóstico do serviço local e a configuração para Gemini CLI.
-
-Instale o [Forma Desktop](https://github.com/3d3dcanada/forma-desktop) em `/Applications/FORMA.app`. A ferramenta `forma_model` abre o app quando necessário e usa um novo projeto local por operação. Passe `features` para criar uma peça paramétrica ou `stl_sources` para editar e unir STLs nas coordenadas originais. Informe um novo caminho absoluto em `output_path`.
-
-O editor CAD do Forma limita a importação a 600 faces. Para unir vários STLs, editar malhas maiores ou usar `mesh_edit`, o Fatia usa o Manifold do próprio Forma para editar a malha inteira, sem converter para CAD. Use `target_edge_mm` para subdividir arestas ou `simplify_tolerance_mm` para limitar a simplificação. O Fatia verifica dimensões, orientação e fechamento antes de entregar o STL. Abra o STL resultante no Forma para inspecioná-lo como malha.
+O Fatia usa o [Sculta](https://github.com/wrong-nebula/sculta) como modelador local para a IA. Com `sculta_model`, o assistente executa um programa Sculta-Pipe em modo estrito e devolve um STL com dimensões e topologia verificadas. Peça uma peça nova ou indique os STLs de entrada. [Instalação e exemplos](docs/SETUP.md#sculta).
 
 ### Qual impressora compensa para este projeto?
 

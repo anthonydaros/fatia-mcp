@@ -60,6 +60,6 @@ O Benchy da X2D em PLA Marble Oreo saiu com bom acabamento segundo o usuário. A
 
 O SUNLU PLA Matte Grey da outra embalagem tem indicação de mesa de 50–60 °C. O preset local do Matte Grey usa 210 °C na primeira camada, 215 °C nas demais, PEI a 60/55 °C e limite de 11 mm³/s como ponto de partida. O rolo ainda não estava instalado quando foi apresentado. Registre o primeiro teste físico separadamente.
 
-## FORMA Desktop
+## Sculta
 
-No macOS, use `forma_model` como primeira opção para modelagem paramétrica ou edição de STL fechado. A ferramenta abre o FORMA Desktop quando necessário. Use `features` para esboçar a peça em milímetros ou `stl_sources` para editar malhas existentes. Para malhas densas, o caminho Manifold preserva a resolução de entrada por padrão. Exporte para um novo caminho absoluto, meça dimensões e confira a topologia antes de abrir o resultado no Bambu Studio.
+Use `sculta_model` para criar peças em milímetros com Sculta-Pipe ou editar STLs fechados. Informe caminhos de entrada explícitos e um novo caminho de saída. Confira as dimensões e a topologia no retorno antes de abrir o STL no Bambu Studio. [Instalação e exemplos](SETUP.md#sculta).
