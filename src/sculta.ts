@@ -77,9 +77,11 @@ export async function scultaModel(options: Options, cancellation: AbortSignal) {
       : undefined;
     if (result.isError) throw Error(diagnostic?.slice(0, 1200) ?? "Sculta could not create a valid model.");
     const summary = diagnostic?.split("\n")[0];
-    const project = summary?.match(/^OK \[.*?\] parts=(\d+) unit=(\S+)$/);
-    if (project?.[2] !== "mm") throw Error("Sculta must report millimeters for STL export. Use units(\"mm\").");
-    if (!options.part && Number(project[1]) > 1) throw Error("Sculta found multiple solids. Specify the part to export or join the solids in the program.");
+    const project = summary?.match(/^OK \[.*?\] parts=(\d+)(?: insts=(\d+))? unit=(\S+)$/);
+    if (project?.[3] !== "mm") throw Error("Sculta must report millimeters for STL export. Use units(\"mm\").");
+    if (!options.part && (Number(project[1]) > 1 || Number(project[2] ?? 0) > 0)) {
+      throw Error("Sculta found multiple solids or instances. Specify the part to export or join the solids in the program.");
+    }
 
     const staged = path.join(staging, "model.stl");
     const { objects: [mesh] } = await analyzeMeshHealth({ path: staged, max_triangles: 250000 }, signal);

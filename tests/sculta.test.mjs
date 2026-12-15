@@ -48,8 +48,16 @@ test("native Sculta exports in millimeters, edits a staged STL, blocks other inp
     code: "first = box(1, 2, 3)\nsecond = box(4, 5, 6)",
     output_path: denied,
   }, signal), /multiple solids/);
+  const instances = 'box_part = box(1, 2, 3)\ninst(box_part, at=[(20,0,0),(40,0,0)], name="peg")';
+  await assert.rejects(scultaModel({ code: instances, output_path: denied }, signal), /or instances/);
   await assert.rejects(stat(denied), { code: "ENOENT" });
+  const selected = await scultaModel({
+    code: instances,
+    part: "box_part",
+    output_path: path.join(dir, "selected.stl"),
+  }, signal);
+  assert.deepEqual(selected.dimensions_mm, [1, 2, 3]);
   await assert.rejects(scultaModel({ ...plan, code: "part = box(1, 2, 3)" }, signal), { code: "EEXIST" });
   assert.deepEqual(await readFile(original), firstBytes);
-  assert.deepEqual((await readdir(dir)).sort(), ["block.stl", "edited.stl"]);
+  assert.deepEqual((await readdir(dir)).sort(), ["block.stl", "edited.stl", "selected.stl"]);
 });

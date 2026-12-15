@@ -211,7 +211,7 @@ install -m 755 sculta sculta-mcp "$HOME/.local/bin/"
 "$HOME/.local/bin/sculta" --version
 ```
 
-No Windows, extraia a distribuição x64 e configure `SCULTA_MCP_PATH` com o caminho absoluto de `sculta-mcp.exe`. Faça o mesmo em macOS ou Linux se escolher outro diretório. O Fatia procura o binário nativo em `~/.local/bin` por padrão. Abra uma nova sessão do Codex, Gemini CLI ou Claude após atualizar a configuração do Fatia. A ferramenta `sculta_model` inicia o Sculta por chamada.
+No Windows, extraia a distribuição x64 e coloque `sculta-mcp.exe` em `%USERPROFILE%\.local\bin`. No macOS e no Linux, o Fatia procura em `~/.local/bin`. Se escolher outro diretório, configure `SCULTA_MCP_PATH` no ambiente do servidor Fatia com o caminho absoluto do executável. Abra uma nova sessão do Codex, Gemini CLI ou Claude após atualizar a configuração do Fatia. A ferramenta `sculta_model` inicia o Sculta por chamada.
 
 ### Uso pela IA
 
@@ -225,7 +225,7 @@ Peça “Use `sculta_model` para criar um bloco de 30 × 20 × 5 mm e exporte um
 }
 ```
 
-Para editar um STL, passe o caminho absoluto em `stl_sources` e carregue a cópia com `part = load("input-1.stl")`. Para vários, use `input-2.stl`, `input-3.stl` e `input-4.stl` na ordem dos caminhos. Use milímetros. Para exportar um sólido específico de um programa que mantém vários sólidos, indique seu nome em `part`. Cada chamada usa um diretório temporário isolado e entrega o resultado em um caminho novo. Confira `dimensions_mm`, abra o STL no Bambu Studio e fatie com a máquina e o bico corretos. [Linguagem e formatos do Sculta](https://github.com/wrong-nebula/sculta/blob/v0.4.7/docs/reference/language-and-formats.md).
+Para editar um STL, passe o caminho absoluto em `stl_sources` e carregue a cópia com `part = load("input-1.stl")`. Para vários, use `input-2.stl`, `input-3.stl` e `input-4.stl` na ordem dos caminhos. Escreva todas as medidas em milímetros. Alterar a unidade no Sculta muda o rótulo da cena, sem converter as coordenadas de um STL. Quando o programa mantém vários sólidos ou instâncias, indique em `part` o nome do sólido que quer exportar. Cada chamada usa um diretório temporário isolado e entrega o resultado em um caminho novo. Confira `dimensions_mm`, abra o STL no Bambu Studio e fatie com a máquina e o bico corretos. [Linguagem e formatos do Sculta](https://github.com/wrong-nebula/sculta/blob/v0.4.7/docs/reference/language-and-formats.md).
 
 <a id="optional-code-mode"></a>
 
