@@ -14,32 +14,43 @@ const pla = { brand: "Bambu Lab", product: "PLA Lite", family: "PLA" };
 const volt = { brand: "Volt 3D", product: "PLA Test", family: "PLA" };
 const subject = { printer, material: pla, feature: "bridges", studio: "02.09.02.62", presets: "02.09.00.89" };
 
-async function connect(t, directory) {
-  const client = new Client({ name: "history-test", version: "1" });
-  const transport = new StdioClientTransport({
-    command: process.execPath, args: [fileURLToPath(new URL("../dist/index.js", import.meta.url))],
-    cwd: directory, stderr: "pipe", env: {
-      PATH: process.env.PATH || "", FATIA_HISTORY_DB: join(directory, "history.sqlite"),
-      BAMBU_MODEL: "", TEMP_DIR: directory, MCP_TRANSPORT: "stdio"
-    }
+async function historyFixture(t, prefix) {
+  const directory = await mkdtemp(join(tmpdir(), prefix));
+  const clients = [];
+  t.after(async () => {
+    await Promise.all(clients.map(client => client.close()));
+    await rm(directory, { recursive: true, force: true });
   });
-  await client.connect(transport);
-  t.after(() => client.close());
+
   return {
-    client,
-    async call(name, args) {
-      const result = await client.callTool({ name, arguments: args });
-      if (result.isError) throw new Error(result.content[0].text);
-      return result.structuredContent ?? JSON.parse(result.content[0].text);
+    directory,
+    async connect() {
+      const client = new Client({ name: "history-test", version: "1" });
+      const transport = new StdioClientTransport({
+        command: process.execPath, args: [fileURLToPath(new URL("../dist/index.js", import.meta.url))],
+        cwd: directory, stderr: "pipe", env: {
+          PATH: process.env.PATH || "", FATIA_HISTORY_DB: join(directory, "history.sqlite"),
+          BAMBU_MODEL: "", TEMP_DIR: directory, MCP_TRANSPORT: "stdio"
+        }
+      });
+      clients.push(client);
+      await client.connect(transport);
+      return {
+        client,
+        async call(name, args) {
+          const result = await client.callTool({ name, arguments: args });
+          if (result.isError) throw new Error(result.content[0].text);
+          return result.structuredContent ?? JSON.parse(result.content[0].text);
+        }
+      };
     }
   };
 }
 
 test("history survives reconnect, deduplicates writes and only recommends approved exact matches", async (t) => {
-  const directory = await mkdtemp(join(tmpdir(), "fatia-history-test-"));
-  t.after(() => rm(directory, { recursive: true, force: true }));
-  const a = await connect(t, directory);
-  const b = await connect(t, directory);
+  const { connect } = await historyFixture(t, "fatia-history-test-");
+  const a = await connect();
+  const b = await connect();
   const tools = (await a.client.listTools()).tools.map(tool => tool.name);
   assert.ok(tools.includes("find_print_history"));
   const attempt = {
@@ -92,9 +103,8 @@ test("history survives reconnect, deduplicates writes and only recommends approv
 });
 
 test("preparation includes local evidence even in a dry run and records no unmeasured attempt", async (t) => {
-  const directory = await mkdtemp(join(tmpdir(), "fatia-history-prepare-"));
-  t.after(() => rm(directory, { recursive: true, force: true }));
-  const { call } = await connect(t, directory);
+  const { directory, connect } = await historyFixture(t, "fatia-history-prepare-");
+  const { call } = await connect();
   const file = join(directory, "fixture.3mf");
   const original = await buildLayoutProject({
     objects: [{ id: 1, name: "test", at: [70, 70], size: [20, 20, 20] }], plates: [["1:0"]], images: false
