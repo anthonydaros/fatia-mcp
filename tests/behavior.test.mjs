@@ -85,7 +85,7 @@ function parseJsonResult(toolResult) {
 
 function assertCommonToolPresence(listToolsResult) {
   const names = listToolsResult.tools.map((tool) => tool.name);
-  for (const name of ["list_3mf_plate_objects", "get_stl_info", "blender_mcp_edit_model", "slice_stl", "slicer_info", "prepare_print_project"]) {
+  for (const name of ["list_3mf_plate_objects", "get_stl_info", "forma_model", "slice_stl", "slicer_info", "prepare_print_project"]) {
     assert.ok(names.includes(name), `${name} tool must be registered`);
   }
   for (const removed of ["print_3mf", "get_printer_status", "upload_file", "start_print", "bambu_connect_import_file"]) {
@@ -787,9 +787,7 @@ test("per-call executable selectors are rejected before any process can start", 
       ...process.env,
       MCP_TRANSPORT: "stdio",
       BAMBU_MODEL: "",
-      BLENDER_MCP_BRIDGE_COMMAND: "",
       MCP_ALLOW_EXECUTABLE_ARG: "",
-      MCP_ALLOW_BRIDGE_COMMAND_ARG: "",
     },
     stderr: "pipe",
   });
@@ -811,16 +809,6 @@ test("per-call executable selectors are rejected before any process can start", 
         slicer_type: "bambustudio",
         slicer_path: executable,
         bambu_model: "p1s",
-      },
-    },
-    {
-      name: "blender_mcp_edit_model",
-      argumentName: "bridge_command",
-      arguments: {
-        stl_path: SAMPLE_STL,
-        operations: ["remesh"],
-        execute: true,
-        bridge_command: executable,
       },
     },
   ]) {
@@ -840,87 +828,6 @@ test("per-call executable selectors are rejected before any process can start", 
   }
 });
 
-test("legacy bridge opt-in does not authorize slicer executables", { skip: process.platform === "win32" && "POSIX executable fixture" }, async (t) => {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "bambu-legacy-bridge-gate-"));
-  const executable = path.join(tempDir, "unexpected-executable");
-  const markerPath = path.join(tempDir, "executed");
-  const bridgeExecutable = path.join(tempDir, "trusted-legacy-bridge");
-  const bridgeMarkerPath = path.join(tempDir, "bridge-executed");
-  fs.writeFileSync(
-    executable,
-    `#!/bin/sh\nprintf executed > '${markerPath}'\nexit 17\n`,
-    { mode: 0o755 }
-  );
-  fs.writeFileSync(
-    bridgeExecutable,
-    `#!/bin/sh\nprintf executed > '${bridgeMarkerPath}'\nexit 0\n`,
-    { mode: 0o755 }
-  );
-
-  const transport = new StdioClientTransport({
-    command: process.execPath,
-    args: [SERVER_ENTRY],
-    env: {
-      ...process.env,
-      MCP_TRANSPORT: "stdio",
-      BAMBU_MODEL: "",
-      MCP_ALLOW_EXECUTABLE_ARG: "",
-      MCP_ALLOW_BRIDGE_COMMAND_ARG: "1",
-    },
-    stderr: "pipe",
-  });
-  const client = createClient();
-
-  t.after(async () => {
-    await closeTransport(transport);
-    fs.rmSync(tempDir, { recursive: true, force: true });
-  });
-
-  await client.connect(transport);
-  for (const call of [
-    {
-      name: "slice_stl",
-      argumentName: "slicer_path",
-      arguments: {
-        stl_path: SAMPLE_STL,
-        slicer_type: "bambustudio",
-        slicer_path: executable,
-        bambu_model: "p1s",
-      },
-    },
-  ]) {
-    fs.rmSync(markerPath, { force: true });
-    const rejected = await client.callTool({
-      name: call.name,
-      arguments: call.arguments,
-    });
-    assert.equal(rejected.isError, true);
-    assert.match(rejected.content?.[0]?.text || "", new RegExp(call.argumentName));
-    assert.match(rejected.content?.[0]?.text || "", /MCP_ALLOW_EXECUTABLE_ARG/);
-    assert.equal(
-      fs.existsSync(markerPath),
-      false,
-      `${call.argumentName} must remain blocked by the legacy bridge-only flag`
-    );
-  }
-
-  const bridgeResult = await client.callTool({
-    name: "blender_mcp_edit_model",
-    arguments: {
-      stl_path: SAMPLE_STL,
-      operations: ["remesh"],
-      execute: true,
-      bridge_command: bridgeExecutable,
-    },
-  });
-  assert.equal(bridgeResult.isError, undefined, "the legacy flag must still authorize bridge_command");
-  assert.equal(
-    fs.existsSync(bridgeMarkerPath),
-    true,
-    "the legacy bridge-only compatibility path must remain functional"
-  );
-});
-
 test("empty slicer_path preserves env fallback without executable opt-in", { skip: process.platform === "win32" && "POSIX executable fixture" }, async (t) => {
   const fakeSlicer = await createFakeBambuSlicer();
   const transport = new StdioClientTransport({
@@ -932,7 +839,6 @@ test("empty slicer_path preserves env fallback without executable opt-in", { ski
       BAMBU_MODEL: "p1s",
       SLICER_PATH: fakeSlicer.fakeSlicerPath,
       MCP_ALLOW_EXECUTABLE_ARG: "",
-      MCP_ALLOW_BRIDGE_COMMAND_ARG: "",
     },
     stderr: "pipe",
   });

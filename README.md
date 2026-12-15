@@ -10,12 +10,12 @@ O Fatia MCP conecta o assistente aos arquivos e às ferramentas de preparação 
 
 ## O que você precisa
 
-- Um assistente com suporte a MCP, como Codex, Claude Desktop ou Claude Code. MCP é a conexão que permite ao assistente usar as ferramentas do Fatia.
+- Um assistente com suporte a MCP, como Codex, Claude Desktop, Claude Code ou Google Antigravity. MCP é a conexão que permite ao assistente usar as ferramentas do Fatia.
 - O **Bambu Studio instalado** para preparar o fatiamento e revisar a impressão. [Baixar no site da Bambu Lab](https://bambulab.com/en/download/studio).
 - Saber o **modelo exato da sua impressora**, o diâmetro do bico e o tipo de mesa usados. Essas informações definem como o arquivo deve ser preparado.
 - Um arquivo da peça. Os fluxos principais trabalham com **STL** e **3MF**. O STL guarda a forma; o 3MF também pode guardar configurações, cores e organização das mesas.
 
-Para instalar pelo código-fonte, também é necessário ter Node.js 24, npm e Git. O Blender é opcional.
+Para instalar pelo código-fonte, também é necessário ter Node.js 24, npm e Git.
 
 ## Como instalar
 
@@ -88,6 +88,8 @@ Depois de instalar, basta começar o pedido com:
 
 Isso é um pedido ao assistente, não um comando `/fatia`. Você não precisa decorar os nomes das ferramentas.
 
+O [guia de campo da X2D](./docs/X2D-CAMPO.md) reúne os ajustes e resultados observados com PLA Lite, PLA Velvet e PETG HF. O Fatia recupera esses casos em `consult_knowledge` e pode consultar as impressões que você registrar no histórico local.
+
 Exemplos que você pode copiar e adaptar:
 
 | Quero… | Pedido no chat |
@@ -121,12 +123,12 @@ Ao terminar a preparação:
 - **Comparar alternativas:** mostrar estimativas para duas impressoras, diferentes configurações ou orientações e salvar projetos separados para você revisar.
 - **Planejar material e custo:** consultar consumo registrado no arquivo fatiado, comparar com o estoque que você informar e calcular custos com seus preços.
 - **Criar testes:** gerar peças de encaixe e projetos de calibração para fluxo, temperatura e retração.
-- **Usar o Blender, se configurado:** encaminhar operações de edição para uma conexão separada com o Blender.
+- **Modelar no Forma Desktop:** criar peças paramétricas, refinar ou unir STLs no macOS.
 
-O código atual oferece **32 ferramentas**. Uma versão publicada anteriormente pode ter menos; peça ao assistente para listar as ferramentas da sua instalação.
+O código atual oferece **30 ferramentas de base**, mais quatro ferramentas de histórico quando habilitado. Uma versão publicada anteriormente pode ter menos; peça ao assistente para listar as ferramentas da sua instalação.
 
 <details>
-<summary>Ver os nomes das 32 ferramentas e suas funções</summary>
+<summary>Ver os nomes das 30 ferramentas de base e suas funções</summary>
 
 ### Preparação e orientação de uso
 
@@ -177,37 +179,13 @@ O código atual oferece **32 ferramentas**. Uma versão publicada anteriormente 
 | `create_calibration_project` | Gera projetos separados para testar fluxo, temperatura ou retração. |
 | `analyze_mesh_health` | Analisa bordas, orientação das faces, duplicações e componentes da malha. |
 
-### Conexão opcional com Blender
+### Modelagem com Forma Desktop no macOS
 
-| Ferramenta | Para que serve |
-|---|---|
-| `blender_mcp_status` | Verifica a conexão configurada com o Blender MCP. |
-| `blender_mcp_call` | Encaminha uma chamada para uma ferramenta dessa conexão. |
-| `blender_mcp_edit_model` | Prepara ou executa uma edição de STL pelo Blender, com saída separada. |
+Veja o [passo a passo de instalação e primeiro modelo](docs/SETUP.md#forma-desktop-no-macos), incluindo o diagnóstico do serviço local e a configuração para Gemini CLI.
 
-</details>
+Instale o [Forma Desktop](https://github.com/3d3dcanada/forma-desktop) em `/Applications/FORMA.app`. A ferramenta `forma_model` abre o app quando necessário e usa um novo projeto local por operação. Passe `features` para criar uma peça paramétrica ou `stl_sources` para editar e unir STLs nas coordenadas originais. Informe um novo caminho absoluto em `output_path`.
 
-## Análise e otimização com mais contexto
-
-Para conferir a instalação sem fatiar, execute `fatia-mcp --check` se instalou o executável, ou `node /caminho/completo/fatia-mcp/dist/index.js --check`. O diagnóstico consulta o servidor e o Bambu Studio, sem abrir a interface nem reconhecer atualizações. Ele não consegue confirmar se o aplicativo de chat já recarregou as ferramentas: reinicie o assistente após registrar ou atualizar o MCP.
-
-O preflight oferece `detail: "brief"` para um resumo. Os checks pendentes são separados por próximo passo; as sondas de Blender do preflight ainda não estão implementadas. A análise rápida de geometria não equivale a uma verificação completa de saúde da malha.
-
-O relatório de configurações distingue o valor salvo, o padrão da impressora e o valor selecionado. “Mantido” significa que a escolha do projeto foi preservada; comparar com o padrão não significa que ele foi aplicado. Identificadores internos também são traduzidos para os nomes das impressoras, usando os perfis da instalação selecionada e a referência abaixo.
-
-A análise de desperdício mostra massas observadas por função, incluindo o material não classificado. Uma soma parcial não é um total garantido; valores de purga continuam desconhecidos quando a contabilização é ambígua.
-
-Nas comparações, é possível selecionar a mesa e a instância de uma peça. Peça explicitamente para permitir movimentação ou reorientação; as outras peças devem permanecer intactas. Perfis de altura variável e ajustes por objeto são preservados por padrão. Para trocar por altura uniforme, informe esse objetivo e o escopo; a confirmação depende do G-code, não apenas do valor salvo na configuração.
-
-O modo opcional de otimização de `prepare_print_project` procura equilíbrio entre tempo e material. Sem limites adicionais, preserva paredes, densidades, camadas e limites de velocidade externa do projeto. Mudanças que reduzam esses limites e reorientações precisam ser explicitamente permitidas. A busca tem orçamento e pode terminar sem encontrar uma melhoria; não garante o melhor resultado possível nem resistência ou acabamento físico.
-
-Exemplo técnico do modo conservador de otimização:
-
-```json
-{"path":"/caminho/projeto.3mf","bambu_model":"a1","optimization":{"objective":"balanced"},"open_in_studio":false,"max_slices":12,"max_minutes":20}
-```
-
-Para autorizar uma redução específica, use `optimization.constraints`, por exemplo `{"min_infill_density":8}`. Isso permite testar até esse piso de configuração; não comprova resistência física. Para reorientar uma instância, acrescente `"allow_reorientation":true` e `"targets":[{"plate_index":2,"item_index":1}]`, usando os índices retornados pela listagem de objetos, não nomes ambíguos. Sem autorização, a orientação original é mantida.
+O editor CAD do Forma limita a importação a 600 faces. Para unir vários STLs, editar malhas maiores ou usar `mesh_edit`, o Fatia usa o Manifold do próprio Forma para editar a malha inteira, sem converter para CAD. Use `target_edge_mm` para subdividir arestas ou `simplify_tolerance_mm` para limitar a simplificação. O Fatia verifica dimensões, orientação e fechamento antes de entregar o STL. Abra o STL resultante no Forma para inspecioná-lo como malha.
 
 ### Qual impressora compensa para este projeto?
 
@@ -304,10 +282,6 @@ O assistente deve informar o caminho do resultado. Se quiser outro destino, peç
 | Uma comparação recusa o arquivo | Prepare primeiro um 3MF para a impressora escolhida. Para comparar orientações, informe a mesa e selecione o item quando houver várias peças. |
 | O custo ou estoque aparece como desconhecido | Use um projeto já fatiado e confira se todas as mesas e os consumos por material estão registrados. |
 | O processamento demora | Peças grandes e várias alternativas exigem mais trabalho. Peça menos opções ou um orçamento menor de fatiamentos. |
-
-<a id="blender-mcp"></a>
-
-Para editar com Blender, é preciso instalar e configurar uma conexão Blender MCP separada e ativar o complemento correspondente dentro do Blender. As outras funções do Fatia funcionam sem ele.
 
 ## Guias técnicos
 

@@ -2,8 +2,8 @@
     "manifest_version": "0.2",
     "name": "fatia-mcp",
     "display_name": "Fatia MCP",
-    "version": "1.1.49",
-    "description": "Prepare models for Bambu Studio from Claude -- STL and 3MF tools, CLI slicing, 3MF tuning, a print-settings knowledge base and a Blender bridge. It never contacts or controls a printer.",
+    "version": "1.1.50",
+    "description": "Prepare models for Bambu Studio from Claude -- STL and 3MF tools, CLI slicing, 3MF tuning, a print-settings knowledge base and FORMA Desktop modeling on macOS. It never contacts or controls a printer.",
     "author": {
         "name": "David Montgomery"
     },
@@ -35,9 +35,7 @@
             "env": {
                 "MCP_TRANSPORT": "stdio",
                 "BAMBU_MODEL": "${user_config.bambu_model}",
-                "SLICER_PATH": "${user_config.slicer_path}",
-                "BLENDER_MCP_COMMAND": "${user_config.blender_mcp_command}",
-                "BLENDER_MCP_ARGS": "${user_config.blender_mcp_args}"
+                "SLICER_PATH": "${user_config.slicer_path}"
             }
         }
     },
@@ -47,18 +45,6 @@
             "title": "Printer model",
             "description": "Selects the machine profile to slice for; G-code for the wrong model can damage the printer when it is printed. One of: p1s, p1p, p2s, x1c, x1e, a1, a1mini, h2d, h2dpro, h2s, h2c, x2d.",
             "required": true
-        },
-        "blender_mcp_command": {
-            "type": "string",
-            "title": "Blender MCP executable (optional)",
-            "description": "Executable for your Blender MCP server, for example the full path to uvx. Leave empty to use the other tools without Blender.",
-            "required": false
-        },
-        "blender_mcp_args": {
-            "type": "string",
-            "title": "Blender MCP arguments (optional)",
-            "description": "JSON array of arguments for the executable, for example [\"blender-mcp\"]. Enable the matching MCP addon inside Blender before editing.",
-            "required": false
         },
         "slicer_path": {
             "type": "string",

@@ -211,6 +211,7 @@ export interface RunData {
     /** The plate (0-based, in the delivered project's numbering) the loop sliced and judged, and why. */
     plate: {
         index: number;
+        count: number;
         why: string;
         kind: "default" | "explicit" | "explicit_new_numbering" | "longest_plate" | "first_plate_unmeasured";
     };

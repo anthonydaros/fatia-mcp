@@ -523,7 +523,7 @@ export async function prepareProject(input, deps) {
             input, tuning: deps.tuning, printerPreset: deps.printerPreset, declared, source: { path: source, sha256_before: before, sha256_after: after }, p0, base,
             baseline, baselineError, rounds, items, stop, slices: { loop: loopSlices, retarget: retargetSlices, verification: verificationSlices, max: input.maxSlices },
             minutes: Math.round(((now() - started) / 60000) * 100) / 100, best: input.dryRun ? undefined : best, bestWhy, pending, delivered, preflight: preflightRun, mesh, installed, warnings,
-            alternativeArtifacts, selectionError, layout, allPlates, plate: { index: plateIndex, why: plateWhy, kind: plateKind },
+            alternativeArtifacts, selectionError, layout, allPlates, plate: { index: plateIndex, count: isStl ? 1 : deliveredPlates, why: plateWhy, kind: plateKind },
         });
     }
     finally {

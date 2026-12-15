@@ -2,6 +2,7 @@ import {OPTIMIZATION_SCHEMA, parseOptimizationOptions, type OptimizationOptions}
 // The MCP definition of prepare_print_project and the validation of its arguments. The loop itself is prepare.ts.
 import type { LayoutInput } from "./prepare.js";
 import { PART_BOOLEANS, PART_ENUMS } from "./part-context.js";
+import { HISTORY_CONTEXT_SCHEMA, type HistoryContext } from "../history/tools.js";
 
 export const PREPARE_TOOLS = [
   {
@@ -32,6 +33,7 @@ export const PREPARE_TOOLS = [
           },
         },
         optimization: OPTIMIZATION_SCHEMA,
+        history_context: { ...HISTORY_CONTEXT_SCHEMA, description: "Local print history lookup. Use the exact confirmed filament product and the requested feature. Optional geometry values need actual evidence. Time limit is total slicer seconds for the requested output." },
         select_round: { type: "integer", minimum: 0, maximum: 49, description: "Deliver this measured tuning round (0-based), if eligible, instead of the default best round. Round IDs refer to this run; unavailable, failed or blocked rounds are rejected. Alternatives remain unsliced projects for review." },
         max_slices: { type: "integer", minimum: 2, maximum: 50, description: "Most CLI slices in all (retarget, baseline, tuned rounds and final verification). Default 12." },
         max_minutes: { type: "number", minimum: 1, maximum: 240, description: "Wall-clock budget in minutes. Default 20." },
@@ -54,6 +56,7 @@ export const PREPARE_TOOLS = [
 
 export interface PrepareArgs {
   optimization?: OptimizationOptions;
+  historyContext?: HistoryContext;
   path: string;
   plateIndex: number;
   plateIndexExplicit: boolean;
@@ -104,6 +107,7 @@ export function parsePrepareArgs(args: Record<string, unknown> | undefined): Pre
   if (a.apply !== undefined && a.apply !== "recommended" && a.apply !== "strong_only") throw new Error('apply must be "recommended" or "strong_only".');
   return {
     path: filePath,
+    ...(a.history_context === undefined ? {} : { historyContext: a.history_context as HistoryContext }),
     ...(a.optimization === undefined ? {} : {optimization:parseOptimizationOptions(a.optimization)}),
     plateIndex: integer("plate_index", a.plate_index, 0, 9999, 0),
     plateIndexExplicit: a.plate_index !== undefined,

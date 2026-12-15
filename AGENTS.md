@@ -18,10 +18,10 @@ This file is the repository's shared source of truth for local agents, GitHub Co
 
 - `npm run build` must finish with zero TypeScript errors before committing. Keep tracked dist/ output synchronized with source.
 - `node --test tests/behavior.test.mjs` must pass all current tests before pushing. Do not rely on an old fixed test count.
-- `npm test` builds and runs the full suite, including the exact tool list, slicer safety, the tuning loop, the knowledge base, Blender MCP, real npm installation layouts, and desktop packaging. It must pass before release; CI uses Node.js 24 on Linux, macOS and Windows.
+- `npm test` builds and runs the full suite, including the exact tool list, slicer safety, the tuning loop, the knowledge base, Forma modeling, real npm installation layouts, and desktop packaging. It must pass before release; CI uses Node.js 24 on Linux, macOS and Windows.
 - Tests use compiled dist/ files, so build before focused test commands. Optional tests against an installed BambuStudio profile tree may skip when that tree or model is unavailable; report those skips separately from failures.
 - For installation changes, test the actual tarball in local-hoisted, global, and npm-exec layouts and start the installed server. For desktop changes, inspect and initialize the extracted MCPB archive.
-- Do not launch the Bambu Studio GUI or mutate the user's live Blender scene during routine tests. Mock the slicer boundary and use isolated headless Blender. Set BAMBU_MODEL explicitly to an empty string in tests of missing-model behavior so dotenv cannot supply a real configuration.
+- Use mock slicer and Forma boundaries in routine tests. Keep end-to-end work in separate projects and preserve the user's open work. Set BAMBU_MODEL explicitly to an empty string in tests of missing-model behavior so dotenv cannot supply a real configuration.
 
 ## Architecture and installation
 
@@ -44,13 +44,11 @@ This file is the repository's shared source of truth for local agents, GitHub Co
 - Reject duplicate/case-colliding ZIP names and inconsistent central/local records before JSZip can collapse them; read every 3MF through src/safety/archive.ts.
 - Do not infer a successful physical print from a successful slice or a mocked run; this server never observes one.
 
-## Blender MCP
+## Forma Desktop
 
-- Standard Blender integration uses a stdio MCP client configured by trusted BLENDER_MCP_COMMAND and BLENDER_MCP_ARGS. Discover remote tool schemas, validate arguments, preserve MCP content/errors, and propagate addon-disconnected failures.
-- Standard edit previews and execution require an explicit new output_path. Legacy-only custom bridge configuration may keep it optional and must not claim output verification.
-- Standard STL edits preserve the existing scene, validate the export receipt and finite geometry, and never overwrite an existing output. Keep all processes on a shared local filesystem and require Blender Object Mode.
-- Enforce deadlines/cancellation, close child processes, and never automatically replay a mutation. On an interrupted dispatched edit, report that execution may still be running. Test actual PID termination independently of graceful-shutdown logging.
-- MCP process discovery does not prove the Blender addon is running; headless tests do not prove a live scene succeeded. State the evidence accurately.
+- Start the installed Forma Desktop on macOS only as needed. Keep CAD requests on the local service and use the included Manifold kernel for dense STL edits. Keep modeling separate from printer controls.
+- Preserve original files and unrelated projects. Validate STL geometry and topology before publishing to a new output path.
+- Treat a timeout after a CAD edit has been sent as an uncertain edit result. Inspect the project before retrying.
 
 ## Repository hygiene
 

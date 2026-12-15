@@ -353,7 +353,7 @@ export function buildReport(run: RunData): Record<string, unknown> {
     } : null,
     source: { path: run.source.path, sha256_before: run.source.sha256_before, sha256_after: run.source.sha256_after, unchanged: run.source.sha256_before === run.source.sha256_after },
     printer: { model: run.input.model, preset: run.printerPreset, studio_installed: run.installed },
-    part: { plate_index: run.plate.index, plate_why: run.plate.why, plate_kind: run.plate.kind, declared: run.declared, mesh: { size_x_mm: run.mesh.facts["mesh.size_x_mm"] ?? null, size_y_mm: run.mesh.facts["mesh.size_y_mm"] ?? null, height_mm: run.mesh.facts["mesh.height_mm"] ?? null, triangles: run.mesh.stats.triangles }, questions_for_the_user: suggestDeclarations(run.mesh.facts) },
+    part: { plate_index: run.plate.index, plate_count: run.plate.count, plate_why: run.plate.why, plate_kind: run.plate.kind, declared: run.declared, mesh: { size_x_mm: run.mesh.facts["mesh.size_x_mm"] ?? null, size_y_mm: run.mesh.facts["mesh.size_y_mm"] ?? null, height_mm: run.mesh.facts["mesh.height_mm"] ?? null, triangles: run.mesh.stats.triangles }, questions_for_the_user: suggestDeclarations(run.mesh.facts) },
     diff: {
       retarget: ref ? { applied: ref.retarget.applied, reason: ref.retarget.reason, printer_ids: ref.retarget.printer_ids, kept: ref.retarget.kept.slice(0, 30), not_kept: ref.retarget.not_kept.slice(0, 30), changed_keys_count: ref.retarget.changed_keys.length, changed_keys_shown: Math.min(30, ref.retarget.changed_keys.length), changed_keys: ref.retarget.changed_keys.slice(0, 30) } : run.p0.retarget,
       tuning: diffTuning,

@@ -2615,6 +2615,36 @@
     ]
   },
   {
+    "id": "bambu.x2d.auxiliary-petg-retraction",
+    "domain": "bambu",
+    "title": "Retração do PETG no Bowden da X2D e fios entre a torre e a peça",
+    "tags": [
+      "x2d",
+      "bowden",
+      "petg hf",
+      "voolt3d",
+      "retraction_length",
+      "retraction_speed",
+      "retract_length_toolchange"
+    ],
+    "symptoms": [
+      "qual a retração do PETG no bico auxiliar da X2D",
+      "fio de PETG antes de tocar a interface do suporte",
+      "espaguete no trajeto da torre de purga até a peça",
+      "auxiliary Bowden PETG stringing after prime tower"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "preset",
+    "body": "No perfil oficial da X2D de 0,4 mm do Bambu Studio 2.9.2.62, a retração normal é de 0,8 mm a 30 mm/s no bico principal direto e de 2,0 mm a 20 mm/s no auxiliar Bowden. O parâmetro separado retract_length_toolchange registra 2,0 mm para ambos. Confira no G-code fatiado os valores efetivos e as substituições por filamento. Para um fio que surge antes de o PETG tocar o suporte de PLA, confira a sequência da saída da torre: se o bico sai limpo, quando retrai e quando reavança o filamento. A presença do fio antes do contato indica que a adesão da interface não explica esse primeiro fio. O manual sugere verificar a temperatura do bico e ajustar a retração quando o material escorre durante o deslocamento. Preserve os valores como referência e compare uma variável de cada vez. Ao testar retração, confira também se a primeira linha de PETG volta a sair inteira. Não foi localizado um valor validado especificamente para Voolt3D PETG HF no auxiliar da X2D.",
+    "src": [
+      "https://github.com/bambulab/BambuStudio/blob/v02.09.02.62/resources/profiles/BBL/machine/Bambu%20Lab%20X2D%200.4%20nozzle.json",
+      "https://csm.bblcdn.com/hub/7c58718aaa2e40edab56efb87419a96a.pdf#page=125"
+    ]
+  },
+  {
     "id": "bambu.x2d.mixed-nozzle-diameters",
     "domain": "bambu",
     "title": "X2D: bicos de diâmetros diferentes e variantes de fluxo",
@@ -4407,6 +4437,319 @@
       "guide:279-279",
       "guide:483-487",
       "guide:489-498"
+    ]
+  },
+  {
+    "id": "bambu.x2d.dry-box-pla-lite",
+    "domain": "bambu",
+    "title": "PLA Lite cinza na X2D: Dry Box AMS 2 Pro e slot A1",
+    "tags": [
+      "pla lite",
+      "dry box",
+      "a1",
+      "vazão volumétrica",
+      "filament_max_volumetric_speed"
+    ],
+    "symptoms": [
+      "qual a vazão do PLA Lite cinza na X2D",
+      "Dry Box AMS 2 Pro 10h50 ou 8h25",
+      "por que o A1 não aparece no bico auxiliar"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "Na Dry Box AMS 2 Pro, a X2D com bico principal de 0,4 mm, PEI texturizada e Bambu PLA Lite cinza no A1 usou 14 mm³/s no filamento ativo, 220 °C de bico, 55 °C de mesa, camada de 0,20 mm, 2 paredes, 15% de preenchimento e suporte desligado. O arquivo final contém 11 peças, 492 camadas e estimativa de 8h24min49s e 127,79 g. A alternativa de 10h50 estava atribuída ao bico auxiliar. Confira o filamento ativo, a atribuição ao bico e o slot físico no diálogo do Studio. A X2D iniciou o preparo da versão de 8h25. Resultado físico final pendente. Teste a vazão novamente se mudar carretel, bico ou temperatura.",
+    "src": [
+      "docs/X2D-CAMPO.md#pla-lite-cinza-e-dry-box-ams-2-pro",
+      "https://makerworld.com/en/models/1902035#profileId-2038618"
+    ]
+  },
+  {
+    "id": "bambu.x2d.velvet-christmas-star",
+    "domain": "bambu",
+    "title": "PLA Velvet marrom: estrela de Natal com altura variável",
+    "tags": [
+      "pla velvet",
+      "estrela de natal",
+      "voolt3d",
+      "camada variável",
+      "pinos"
+    ],
+    "symptoms": [
+      "perfil do PLA Velvet marrom para a estrela",
+      "fazer duas faces da estrela com apenas cinco pinos",
+      "camada variável 0,20 na decoração curva"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "Na estrela de 200 mm em X2D com bico de 0,4 mm, o arquivo final usa Voolt3D PLA Velvet Marrom a 12 mm³/s, bico a 220 °C, PEI texturizada a 55 °C, 2 paredes, 8% de preenchimento, parede externa de 60 mm/s no perfil ativo e suporte desligado. A camada nominal é 0,20 mm e o G-code varia de cerca de 0,12 a 0,20 mm. Imprima duas faces e um único conjunto de cinco pinos. O usuário aprovou a primeira face. Verifique separadamente o encaixe e a segunda face antes de generalizar esses valores.",
+    "src": [
+      "docs/X2D-CAMPO.md#pla-velvet-marrom-e-estrela-de-natal"
+    ]
+  },
+  {
+    "id": "bambu.x2d.utility-battery-dispenser",
+    "domain": "bambu",
+    "title": "Dispenser AA/AAA em PLA Lite e comparação de tempo",
+    "tags": [
+      "dispenser de pilhas",
+      "pilhas AA AAA",
+      "pla lite",
+      "tempo",
+      "peça utilitária"
+    ],
+    "symptoms": [
+      "acelerar a impressão do dispenser de pilhas",
+      "por que a estimativa do dispenser mudou",
+      "fatiar suporte de pilhas AA e AAA em PLA Lite cinza"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "O dispenser AA/AAA foi solicitado como peça utilitária em PLA Lite cinza no A1. Compare o 3MF original e a versão rápida na mesma X2D com o mesmo bico, orientação e mesa. Registre a estimativa por mesa, a massa e os ajustes efetivos. Revise as pontes, os pontos de encaixe e a distribuição da primeira camada antes de aceitar o ganho de tempo. A estimativa final e a qualidade física do dispenser ficaram sem confirmação.",
+    "src": [
+      "docs/X2D-CAMPO.md#dispenser-de-pilhas-e-impressão-utilitária",
+      "https://makerworld.com/en/models/735598#profileId-1650619"
+    ]
+  },
+  {
+    "id": "bambu.x2d.material-calibration",
+    "domain": "bambu",
+    "title": "Calibração de eSUN PLA Basic, PLA Lite e Voolt3D PLA Velvet",
+    "tags": [
+      "esun pla basic",
+      "bambu pla lite",
+      "voolt3d pla velvet",
+      "torre de temperatura",
+      "calibração por carretel"
+    ],
+    "symptoms": [
+      "quais parâmetros do eSUN PLA Basic estão validados",
+      "como calibrar cada filamento e bico na X2D",
+      "tem teste físico da torre de temperatura PLA Basic"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "Comece pelo preset instalado mais específico para impressora, diâmetro, bico e produto. Para eSUN PLA Basic, Bambu PLA Lite e Voolt3D PLA Velvet há projetos de calibração preparados, sem resultado físico confirmado para essas torres. Meça temperatura, fluxo, retração, pontes e dimensões com a mesma bobina e bico. Defina a vazão abaixo do primeiro sinal de perda de qualidade e repita a amostra quando mudar a temperatura, bico ou material. Registre valores e critérios observados sem atribuir ao eSUN PLA Basic os valores do PLA Lite ou do Velvet.",
+    "src": [
+      "docs/X2D-CAMPO.md#calibrar-por-carretel-e-bico"
+    ]
+  },
+  {
+    "id": "bambu.x2d.pla-petg-interface-trial",
+    "domain": "bambu",
+    "title": "Interface PLA e PETG HF Voolt3D: contato e teste por bico",
+    "tags": [
+      "petg hf",
+      "voolt3d",
+      "interface pla petg",
+      "folga z",
+      "primeira linha",
+      "bowden"
+    ],
+    "symptoms": [
+      "qual a folga da interface de PETG em PLA",
+      "PETG do auxiliar dá fio entre a torre e a interface de suporte",
+      "suporte do mesmo material grudou na peça"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "Na X2D, um ponto de partida para amostra usa PLA no principal e PETG HF Voolt3D na interface pelo auxiliar, folga Z superior de 0 mm, duas ou três camadas de interface e espaçamento 0 mm. O ensaio usou PLA a 220 °C e PETG a 240 °C. Houve fio antes de tocar a peça. Inspecione retração, deslocamento desde a torre e o reavanço do filamento. A primeira linha de interface deve sair inteira. Confira folga Z inferior quando o suporte nasce sobre o modelo. Em suporte de material igual preso à peça, +0,04 mm de folga Z é um teste para amostra. Verifique na prévia a folga efetiva de suporte normal e árvore.",
+    "src": [
+      "docs/X2D-CAMPO.md#interface-petg-com-peça-de-pla"
+    ]
+  },
+  {
+    "id": "bambu.x2d.local-overhang-defects",
+    "domain": "bambu",
+    "title": "Balanços com linhas abertas, fios e degraus localizados",
+    "tags": [
+      "linhas abertas",
+      "teto de rebaixo",
+      "balanço",
+      "ponte",
+      "prévia xy"
+    ],
+    "symptoms": [
+      "linhas abertas só na borda do balanço",
+      "fio caído no teto de um rebaixo",
+      "o suporte está perto mas a ponte saiu ruim"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "Confronte a primeira extrusão suspensa com as linhas de apoio na mesma posição XY e confira a folga em Z. Inspecione a direção e os pontos de ancoragem da ponte. Para isolar a causa, compare uma alteração de orientação, suporte localizado ou parâmetros de ponte por amostra. Preserve superfícies de encaixe e dimensões funcionais. As fotos permitem localizar o problema, mas não confirmam umidade, fluxo, temperatura ou colisão do bico.",
+    "src": [
+      "docs/X2D-CAMPO.md#defeitos-em-balanços-e-pontes"
+    ]
+  },
+  {
+    "id": "bambu.x2d.final-plate-workflow",
+    "domain": "bambu",
+    "title": "X2D: validar e salvar a mesa final do Bambu Studio",
+    "tags": [
+      "fatiado",
+      "prévia",
+      "gcode.3mf",
+      "makerworld",
+      "slot físico",
+      "custo"
+    ],
+    "symptoms": [
+      "como preparar validar e salvar um fatiamento final para X2D",
+      "o que conferir antes de imprimir um 3MF do MakerWorld",
+      "como salvar o título interno Fatiado para abrir na impressora"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "Identifique a X2D, diâmetro de bico, mesa, filamento e a quantidade solicitada. Inspecione a fonte do MakerWorld e o resultado fatiado por mesa. Confirme as peças, primeira camada, suportes, costura, estimativa e filamento associado ao bico e slot no Bambu Studio. Salve o arquivo final com título interno começando por Fatiado. Separe projetos editáveis de arquivos finais. Registre estimativa, início e resultado físico como eventos distintos. Para estimar custo, compare massa por mesa e use o preço informado do carretel.",
+    "src": [
+      "docs/X2D-CAMPO.md#rotina-para-preparar-uma-mesa"
+    ]
+  },
+  {
+    "id": "bambu.x2d.velvet-green-wreath",
+    "domain": "bambu",
+    "title": "Coroa de Natal em PLA Velvet verde com pontas estreitas",
+    "tags": [
+      "coroa de natal",
+      "guirlanda verde",
+      "voolt3d",
+      "pla velvet verde",
+      "topo concêntrico"
+    ],
+    "symptoms": [
+      "coroa verde com degraus nas pontas e fios entre folhas",
+      "qual fatiamento usar na guirlanda de natal PLA Velvet Verde"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "A coroa de 20 cm impressa em 0,20 mm apresentou degraus nas pontas, lacunas nos topos estreitos e fios entre folhas. A revisão X2D com Voolt3D PLA Velvet Verde usa camada de 0,16 mm, 12 mm³/s, Arachne, 3 paredes, 5% de preenchimento, topo concêntrico a 65 mm/s e suporte desligado. A estimativa do G-code é 5h28min34s e 87,58 g. A revisão mudou vários parâmetros e ainda precisa de avaliação física. Confira o relevo e isole uma variável por comparação.",
+    "src": [
+      "docs/X2D-CAMPO.md#coroa-de-natal-em-pla-velvet-verde"
+    ]
+  },
+  {
+    "id": "bambu.x2d.petg-stencil-first-layer",
+    "domain": "bambu",
+    "title": "Estêncil de café em PETG: primeira camada no bico auxiliar",
+    "tags": [
+      "estêncil de café",
+      "petg",
+      "levantou da mesa",
+      "initial_layer_speed",
+      "initial_layer_infill_speed"
+    ],
+    "symptoms": [
+      "estêncil plano de petg levantou da mesa",
+      "qual velocidade inicial para estêncil de café em PETG na X2D"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "No estêncil que levantou da mesa, o projeto revisado da X2D usa Generic PETG no auxiliar. A velocidade do contorno da primeira camada caiu de 50 para 20 mm/s e a do preenchimento inicial de 105 para 35 mm/s. O projeto salvo confirma os ajustes e a impressão revisada chegou a 17% na última observação. Para repetir, limpe a placa, confira o bico ativo na prévia e valide a aderência na primeira camada de uma amostra.",
+    "src": [
+      "docs/X2D-CAMPO.md#primeira-camada-de-estêncil-em-petg"
+    ]
+  },
+  {
+    "id": "bambu.x2d.velvet-ballerina-split",
+    "domain": "bambu",
+    "title": "Bailarina de 123 mm em PLA Velvet com duas partes e pino",
+    "tags": [
+      "bailarina",
+      "pla velvet marrom",
+      "duas partes",
+      "pino",
+      "suporte"
+    ],
+    "symptoms": [
+      "imprimir bailarina em duas partes com pino",
+      "comparar bailarina em pé com a peça dividida"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "A versão dividida da bailarina de 123 mm em PLA Velvet Marrom usa 0,16 mm, 12 mm³/s, 3 paredes e 5% de preenchimento. O G-code estimou 3h23min51s e 29,59 g. O trabalho chegou ao fim segundo o relato anterior. Encaixe e aparência da emenda ainda pedem verificação. Compare com a peça inteira em pé observando a remoção de suportes, as marcas na face visível e a folga de montagem.",
+    "src": [
+      "docs/X2D-CAMPO.md#bailarina-em-duas-partes"
+    ]
+  },
+  {
+    "id": "bambu.x2d.sequential-tall-candleholders",
+    "domain": "bambu",
+    "title": "Porta-velas altos na X2D: colisão no modo Por objeto",
+    "tags": [
+      "porta-velas",
+      "candleholder",
+      "impressão sequencial",
+      "por objeto",
+      "folga da tampa",
+      "mesas separadas"
+    ],
+    "symptoms": [
+      "porta-velas alto x2d erro de colisão ao imprimir por objeto",
+      "dois porta-velas separados e ordem de impressão por objeto"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "O Studio recusou o modo Por objeto para dois porta-velas nas disposições central e diagonal. O porta-velas menor media 166 mm e a folga até a tampa acusada nesse perfil era de 133 mm. Confira a ordem, a altura e a área de segurança do cabeçote no perfil instalado. Se houver colisão, separe as mesas ou avalie Por camada. O pequeno foi refeito sozinho, em PLA Lite cinza A1, bico principal de 0,4 mm e camada de 0,20 mm. O Studio estimou 3h30min e 65,51 g e a X2D chegou ao referenciamento. Resultado físico ainda sem confirmação.",
+    "src": [
+      "docs/X2D-CAMPO.md#porta-velas-altos-em-mesas-separadas"
+    ]
+  },
+  {
+    "id": "bambu.x2d.sunlu-marble-oreo-benchy",
+    "domain": "bambu",
+    "title": "SUNLU High Speed PLA Marble Oreo: Benchy na X2D",
+    "tags": [
+      "sunlu",
+      "pla marble oreo",
+      "high speed pla marble",
+      "benchy",
+      "pla matte grey",
+      "cinza mate"
+    ],
+    "symptoms": [
+      "qual perfil do sunlu pla marble oreo para benchy na x2d",
+      "qual diferença entre pla marble oreo e matte grey sunlu"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "O usuário aprovou o acabamento do Benchy em SUNLU High Speed PLA Marble Oreo. O G-code desse teste na X2D registra 0,20 mm de camada, bico principal de 0,4 mm a 210 °C, PEI texturizada a 60 °C na primeira camada e 55 °C depois, limite de 10 mm³/s e estimativa de 47min16s com 11,67 g. O carretel estava no A4 no ensaio; confirme o slot físico em cada trabalho. Valide em outro corpo de prova antes de aumentar a vazão. Para o SUNLU PLA Matte Grey, o preset local usa 210/215 °C no bico, PEI a 60/55 °C e 11 mm³/s como ponto de partida, sem validação física neste registro.",
+    "src": [
+      "docs/X2D-CAMPO.md#sunlu-high-speed-pla-marble-oreo"
     ]
   }
 ]

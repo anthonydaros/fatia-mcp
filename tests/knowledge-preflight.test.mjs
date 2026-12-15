@@ -582,7 +582,7 @@ test("through the server: preflight_check is registered read-only, named in the 
       assert.match(tools.find((x) => x.name === name).description, /Call preflight_check first\.$/, name);
     }
     const instructions = client.getInstructions();
-    assert.match(instructions, /call preflight_check FIRST, before slice_stl, open_in_slicer or blender_mcp_edit_model/);
+    assert.match(instructions, /call preflight_check FIRST, before slice_stl, open_in_slicer or forma_model/);
     assert.match(instructions, /call it again on the output/);
     assert.match(instructions, /never present it as certain/);
     assert.match(instructions, /Never call slicer_info with acknowledge on your own/);

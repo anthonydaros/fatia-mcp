@@ -1,5 +1,6 @@
 import { type OptimizationOptions } from './optimization-options.js';
 import type { LayoutInput } from "./prepare.js";
+import { type HistoryContext } from "../history/tools.js";
 export declare const PREPARE_TOOLS: readonly [{
     readonly name: "prepare_print_project";
     readonly description: string;
@@ -109,6 +110,13 @@ export declare const PREPARE_TOOLS: readonly [{
                     };
                 };
             };
+            readonly history_context: {
+                readonly description: "Local print history lookup. Use the exact confirmed filament product and the requested feature. Optional geometry values need actual evidence. Time limit is total slicer seconds for the requested output.";
+                readonly type: "object";
+                readonly properties: Record<string, object>;
+                readonly required: string[];
+                readonly additionalProperties: boolean;
+            };
             readonly select_round: {
                 readonly type: "integer";
                 readonly minimum: 0;
@@ -189,6 +197,7 @@ export declare const PREPARE_TOOLS: readonly [{
 }];
 export interface PrepareArgs {
     optimization?: OptimizationOptions;
+    historyContext?: HistoryContext;
     path: string;
     plateIndex: number;
     plateIndexExplicit: boolean;
