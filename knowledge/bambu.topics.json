@@ -4751,5 +4751,31 @@
     "src": [
       "docs/X2D-CAMPO.md#sunlu-high-speed-pla-marble-oreo"
     ]
+  },
+  {
+    "id": "bambu.quality.rounded-top",
+    "domain": "bambu",
+    "title": "Topo arredondado com topo e subtopo concêntricos",
+    "tags": [
+      "topo redondo",
+      "sub_top_surface_pattern",
+      "top_surface_pattern",
+      "top_one_wall_type",
+      "concêntrico"
+    ],
+    "symptoms": [
+      "superfícies superiores redondas",
+      "topo arredondado do boné",
+      "linhas diagonais entre anéis",
+      "cúpula esférica",
+      "rounded top concentric sub-top"
+    ],
+    "printers": [],
+    "applies_to": {},
+    "confidence": "relato",
+    "body": "Preferência para topos arredondados. Usar topo e subtopo concêntricos (top_surface_pattern = concentric, sub_top_surface_pattern = concentric) e Apenas uma parede nas superfícies superiores em Não aplicado (top_one_wall_type = not apply). Manter a altura de camada escolhida e verificar os três valores no G-code e os perímetros na prévia. No teste X2D a 0,16 mm, mudar só o subtopo manteve as trajetórias externas dos últimos 4 mm. Benefício físico ainda não medido.",
+    "src": [
+      "docs/X2D-CAMPO.md#topos-arredondados"
+    ]
   }
 ]

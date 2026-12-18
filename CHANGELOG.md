@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.52] – 2026-12-18
+
+- Default to concentric top and sub-top paths with single-wall mode disabled for rounded tops in AI-assisted slicing.
+
 ## [1.1.51] – 2026-12-15
 
 - Use native Sculta for AI modeling and STL edits. Export validated STLs from an isolated strict session and document installation and first use.
