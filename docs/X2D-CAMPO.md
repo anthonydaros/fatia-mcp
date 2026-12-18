@@ -63,3 +63,7 @@ O SUNLU PLA Matte Grey da outra embalagem tem indicação de mesa de 50–60 °C
 ## Sculta
 
 Use `sculta_model` para criar peças em milímetros com Sculta-Pipe ou editar STLs fechados. Informe caminhos de entrada explícitos e um novo caminho de saída. Confira as dimensões e a topologia no retorno antes de abrir o STL no Bambu Studio. [Instalação e exemplos](SETUP.md#sculta).
+
+## Topos arredondados
+
+Use topo e subtopo concêntricos com “Apenas uma parede nas superfícies superiores” em “Não aplicado”. Confira as trajetórias na prévia. Em uma figura de 120 mm com boné, PLA Lite cinza, bico de 0,4 mm e camadas de 0,16 mm, variar apenas o subtopo de monotônico para concêntrico manteve 75,14 g e mudou a previsão de 3h09min17s para 3h09min16s. Os movimentos de perímetros e superfície nos últimos 4 mm mantiveram as mesmas coordenadas. Essa preferência ainda não tem comparação física de acabamento.

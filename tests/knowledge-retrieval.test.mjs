@@ -203,3 +203,7 @@ test("consult_knowledge enforces the schema's 500 character query limit", async 
   await assert.rejects(consultKnowledge({ query: Array(100000).fill("a").join(".") }, deps), /500/, "a long single token is refused, not tokenized");
   assert.equal((await consultKnowledge({ query: "z hop".padEnd(500, " ") }, deps)).no_match, false, "500 characters is allowed");
 });
+
+test("rounded surfaces return the concentric top and sub-top preference", () => {
+  assert.ok(topIds("superfícies redondas topo arredondado concêntrico").includes("bambu.quality.rounded-top"));
+});
