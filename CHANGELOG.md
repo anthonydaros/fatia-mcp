@@ -2,7 +2,7 @@
 
 ## [1.1.52] – 2026-12-18
 
-- Default to concentric top and sub-top paths with single-wall mode disabled for rounded tops in AI-assisted slicing.
+- Default to concentric top and sub-top paths with single-wall mode disabled for rounded tops in AI-assisted slicing. Accept all three settings in process scenarios.
 
 ## [1.1.51] – 2026-12-15
 
