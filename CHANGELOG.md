@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.53] – 2026-12-20
+
+- Default to the tested first-layer setup in AI-assisted X2D jobs with compatible PLA, textured PEI and a 0.4 mm main nozzle. Allow first-layer process values in slice comparisons.
+
 ## [1.1.52] – 2026-12-18
 
 - Default to concentric top and sub-top paths with single-wall mode disabled for rounded tops in AI-assisted slicing. Accept all three settings in process scenarios.

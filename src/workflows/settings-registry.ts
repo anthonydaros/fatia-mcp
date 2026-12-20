@@ -3,7 +3,15 @@ const numeric: Record<string, [
     number,
     number,
     boolean?
-]> = { layer_height: [.05, .6], wall_loops: [1, 100, true], top_shell_layers: [0, 100, true], bottom_shell_layers: [0, 100, true], sparse_infill_density: [0, 100], brim_width: [0, 50], support_threshold_angle: [0, 90], outer_wall_speed:[0,1000], inner_wall_speed:[0,1000], outer_wall_acceleration:[0,100000], inner_wall_acceleration:[0,100000], support_object_xy_distance:[0,10], support_interface_spacing:[0,10], support_interface_top_layers:[0,20,true], tree_support_branch_angle:[0,85], support_base_pattern_spacing:[0,50], skeleton_infill_density:[0,100], skin_infill_density:[0,100] };
+]> = {
+    initial_layer_print_height: [0.05, 0.6],
+    initial_layer_line_width: [0.1, 1.5],
+    initial_layer_infill_line_width: [0.1, 1.5],
+    initial_layer_speed: [1, 300],
+    initial_layer_infill_speed: [1, 300],
+    initial_layer_acceleration: [1, 100000],
+    initial_layer_flow_ratio: [0.8, 1.2],
+    layer_height: [.05, .6], wall_loops: [1, 100, true], top_shell_layers: [0, 100, true], bottom_shell_layers: [0, 100, true], sparse_infill_density: [0, 100], brim_width: [0, 50], support_threshold_angle: [0, 90], outer_wall_speed:[0,1000], inner_wall_speed:[0,1000], outer_wall_acceleration:[0,100000], inner_wall_acceleration:[0,100000], support_object_xy_distance:[0,10], support_interface_spacing:[0,10], support_interface_top_layers:[0,20,true], tree_support_branch_angle:[0,85], support_base_pattern_spacing:[0,50], skeleton_infill_density:[0,100], skin_infill_density:[0,100] };
 const choices: Record<string, string[]> = {
     top_surface_pattern: ['concentric', 'monotonic', 'monotonicline'],
     sub_top_surface_pattern: ['concentric', 'monotonic'],
@@ -19,6 +27,8 @@ export function parseProcessSettings(value: unknown): SettingChange[] {
             const [min, max, int] = numeric[key];
             if (!['string', 'number'].includes(typeof raw) || String(raw).trim() === '')
                 throw Error(`${key} setting must be finite`);
+            if (key.startsWith('initial_layer_') && String(raw).endsWith('%'))
+                throw Error(`${key} requires an absolute number`);
             const n = Number(String(raw).replace(/%$/, ''));
             if (!Number.isFinite(n) || n < min || n > max || (int && !Number.isInteger(n)))
                 throw Error(`Invalid ${key} setting: expected ${min}..${max}`);

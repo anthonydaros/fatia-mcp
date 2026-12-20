@@ -4777,5 +4777,34 @@
     "src": [
       "docs/X2D-CAMPO.md#topos-arredondados"
     ]
+  },
+  {
+    "id": "bambu.x2d.pla-first-layer",
+    "domain": "bambu",
+    "title": "Primeira camada de PLA na X2D com PEI texturizada",
+    "tags": [
+      "primeira camada",
+      "aderência",
+      "PLA",
+      "multicor",
+      "Mustang V2",
+      "AMS",
+      "PEI texturizada",
+      "first layer"
+    ],
+    "symptoms": [
+      "PLA cinza solta na troca de cor",
+      "qual o padrão de primeira camada PLA X2D",
+      "first layer adhesion PLA X2D"
+    ],
+    "printers": [
+      "x2d"
+    ],
+    "applies_to": null,
+    "confidence": "relato",
+    "body": "Padrão local para X2D com bico principal de 0,4 mm, PEI texturizada limpa e PLA compatível em todas as cores. Primeira camada de 0,20 mm, largura de 0,50 mm nos contornos e no preenchimento, 12 mm/s nos contornos, 16 mm/s no preenchimento, aceleração de 200 mm/s² e multiplicador inicial de fluxo 1,02. Mesa a 60 °C na primeira camada se o material permitir. Ventilação de peça, auxiliar e opcional a 0% nas duas primeiras camadas em cada cor, inclusive nas trocas. Preserve temperaturas do bico, fluxo base por filamento, compensação de pé de elefante e ajustes explícitos. Confira o G-code e os detalhes finos na prévia. No Mustang V2, vermelho, preto, cinza e Marble Oreo chegaram à camada 2 sem descolamento visível nas verificações por câmera. Houve um fio fino na frente e pequenas irregularidades no cinza. A limpeza e os ajustes foram feitos juntos. Na avaliação final do P-51D, uma ponta de asa se soltou parcialmente da mesa, mas a impressão foi concluída com bons encaixes e pedestal. A camada em que ocorreu o descolamento é desconhecida. Confira as pontas das asas também nas camadas seguintes.",
+    "src": [
+      "docs/X2D-CAMPO.md#primeira-camada-de-pla"
+    ]
   }
 ]
