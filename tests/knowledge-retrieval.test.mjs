@@ -20,6 +20,7 @@ const topIds = (query, limit = 3, printer) => {
 
 test("X2D field cases surface by job and keep the limits of their evidence", () => {
   const cases = [
+    ["X2D primeira camada PLA PEI texturizada multicor", "bambu.x2d.pla-first-layer", /12 mm\/s.*16 mm\/s.*1,02.*duas primeiras camadas.*ponta de asa.*encaixes e pedestal/],
     ["PLA Lite cinza Dry Box AMS 2 Pro 14 mm", "bambu.x2d.dry-box-pla-lite", /14 mm³\/s.*Resultado físico final pendente/],
     ["estrela de Natal PLA Velvet marrom cinco pinos", "bambu.x2d.velvet-christmas-star", /12 mm³\/s.*primeira face/],
     ["eSUN PLA Basic calibração por carretel", "bambu.x2d.material-calibration", /sem resultado físico confirmado/],

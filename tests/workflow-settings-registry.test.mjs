@@ -11,3 +11,23 @@ test('rounded top options are writable as process settings', () => {
     assert.throws(() => parseProcessSettings({ [key]: 'invalid' }));
   }
 });
+
+test('X2D PLA first-layer scenario uses absolute process values', () => {
+  const settings = {
+    initial_layer_print_height: 0.2,
+    initial_layer_line_width: 0.5,
+    initial_layer_infill_line_width: 0.5,
+    initial_layer_speed: 12,
+    initial_layer_infill_speed: 16,
+    initial_layer_acceleration: 200,
+    initial_layer_flow_ratio: 1.02,
+  };
+  assert.deepEqual(parseProcessSettings(settings), Object.entries(settings).map(([key, value]) => ({ key, value: String(value), scope: 'process' })));
+  for (const key of Object.keys(settings)) {
+    assert.ok(PROCESS_SETTING_PROPERTIES[key]);
+    for (const bad of [0, '1%', Infinity, 100001]) assert.throws(() => parseProcessSettings({ [key]: bad }));
+  }
+  for (const key of ['first_x_layer_fan_speed', 'textured_plate_temp_initial_layer', 'filament_flow_ratio']) {
+    assert.throws(() => parseProcessSettings({ [key]: 1 }));
+  }
+});
